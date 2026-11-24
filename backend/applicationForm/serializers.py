@@ -69,3 +69,66 @@ class ApplicationSerializer(serializers.ModelSerializer):
                     license_plate=car.license_plate
                 )
         return application
+
+class ApplicationCarWriteSerializer(serializers.ModelSerializer):
+    car = serializers.PrimaryKeyRelatedField(queryset=Car.objects.all(), allow_null=False)
+    class Meta:
+        model = ApplicationCar
+        fields = ('id', 'car', 'brand', 'model', 'year', 'license_plate')
+        read_only_fields = ('id', 'brand', 'model', 'year', 'license_plate')
+
+    def validate_car(self, value):
+        user = self.context['request'].user
+        if user != value.user:
+            raise serializers.ValidationError('В заявку можно добавить только свой автомобиль!')
+        return value
+
+    def validate_registration(self, application):
+        today = timezone.localdate()
+        festival = application.festival
+
+        if not festival.is_currently_active() or not (festival.registration_start <= today <= festival.registration_end):
+            raise serializers.ValidationError('Регистрация на фестиваль закрыта!')
+
+    def create(self, validated_data):
+        with transaction.atomic():
+            car = validated_data.pop('car')
+            application = validated_data.pop('application')
+
+            self.validate_registration(application)
+            if ApplicationCar.objects.filter(car=car, application=application).exists():
+                raise serializers.ValidationError('Этот автомобиль уже добавлен в заявку!')
+
+            application_car = ApplicationCar.objects.create(
+                application=application,
+                car=car,
+                brand=car.brand,
+                model=car.model,
+                year=car.year,
+                license_plate=car.license_plate
+            )
+        return application_car
+
+    def update(self, instance, validated_data):
+        with transaction.atomic():
+            if instance.status != ApplicationCar.Status.PENDING:
+                raise serializers.ValidationError('Нельзя изменять автомобиль, решение по которому уже принято!')
+            
+            self.validate_registration(instance.application)
+
+            car = validated_data.get('car', instance.car)
+
+            if car is None:
+                raise serializers.ValidationError('Автомобиль удалён из гаража. Выберите другой автомобиль.')
+
+            if ApplicationCar.objects.filter(car=car, application=instance.application).exclude(pk=instance.pk).exists():
+                raise serializers.ValidationError('Этот автомобиль уже добавлен в заявку!')
+
+            instance.car = car
+            instance.brand = car.brand
+            instance.model = car.model
+            instance.year = car.year
+            instance.license_plate = car.license_plate 
+            
+            instance.save()
+        return instance
