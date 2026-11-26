@@ -46,6 +46,7 @@ class ApplicationCar(models.Model):
     application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name='cars', verbose_name='Заявка')
     car = models.ForeignKey(Car, on_delete=models.SET_NULL, null=True, blank=True, related_name='applications', verbose_name='Автомобиль')
     status = models.CharField(max_length=10, default=Status.PENDING, choices=Status.choices, verbose_name='Статус автомобиля')
+    published_status = models.CharField(max_length=10, choices=Status.choices, null=True, blank=True, verbose_name='Опубликованный статус автомобиля')
     
     # Если участник изменит информацию об авто в ЛК или удалит ее, в старых заявках сохранится инфа об авто для истории
     brand = models.CharField(max_length=30, verbose_name='Марка авто')
