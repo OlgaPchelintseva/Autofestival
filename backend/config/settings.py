@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'userProfile',
     'applicationForm',
     'cars',
+    'notifications',
 ]
 
 MIDDLEWARE = [

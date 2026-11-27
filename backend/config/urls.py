@@ -25,6 +25,7 @@ urlpatterns = [
     path('api/festivals/', include('festivals.urls')),
     path('api/cars/', include('cars.urls')),
     path('api/applications/', include('applicationForm.urls')),
+    path('api/notifications/', include('notifications.urls')),
 ]
 
 if settings.DEBUG:

@@ -24,6 +24,7 @@ class ResultPublication(models.Model):
 class ResultDelivery(models.Model):
     class Status(models.TextChoices):
         PENDING = 'pending', 'Ожидает отправки'
+        PROCESSING = 'processing', 'В процессе отправки'
         SENT = 'sent', 'Отправлено'
         FAILED = 'failed', 'Ошибка'
 
@@ -34,6 +35,7 @@ class ResultDelivery(models.Model):
     attempts = models.PositiveIntegerField(default=0, verbose_name='Количество попыток отправки')
     last_error = models.TextField(null=True, blank=True, verbose_name='Текст последней ошибки')
     sent_at = models.DateTimeField(null=True, blank=True, verbose_name='Дата и время успешной отправки')
+    processing_started_at = models.DateTimeField(null=True, blank=True, verbose_name='Дата и время начала обработки')
 
     class Meta:
         verbose_name = 'Уведомление'
