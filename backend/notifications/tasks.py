@@ -69,6 +69,7 @@ def update_publication_status(publication_id):
 
 @shared_task
 def process_publication(publication_id):
+    ''' Отправка массовой рассылки '''
     publication = ResultPublication.objects.get(id=publication_id)
     deliveries = ResultDelivery.objects.filter(Q(publication=publication) & (Q(status='pending') | (Q(status='failed', attempts__lt=5)) | Q(status='processing', attempts__lt=5)))
 
@@ -96,3 +97,13 @@ def process_publication(publication_id):
             update_delivery(delivery.id, ResultDelivery.Status.FAILED, str(e))
 
     update_publication_status(publication.id)
+
+@shared_task
+def check_stuck_publications():
+    '''Автоматическое восстановление зависших доставок'''
+    timeout = timezone.now() - timedelta(minutes=15)
+    publications = ResultPublication.objects.filter(status='processing')
+    for publication in publications:
+        deliveries = publication.deliveries.filter(status='processing', processing_started_at__lt=timeout)
+        if deliveries.exists():
+            process_publication.delay(publication.id)
