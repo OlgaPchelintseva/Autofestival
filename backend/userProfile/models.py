@@ -2,6 +2,7 @@ from django.db import models
 from django.utils import timezone
 from django.contrib.auth.models import User
 from django.core.validators import RegexValidator
+import uuid
 
 phone_validator = RegexValidator(regex=r'^\d{11}$', message='Номер должен содержать 11 цифр')
 
@@ -34,3 +35,19 @@ class Profile(models.Model):
             self.save()
             return False
         return True
+
+class TelegramLinkToken(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='telegram_link_tokens', verbose_name='Участник')
+    application = models.ForeignKey('applicationForm.Application', on_delete=models.CASCADE, related_name='telegram_link_tokens', verbose_name='Заявка')
+    token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, verbose_name='Токен')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата и время создания')
+    expires_at = models.DateTimeField(verbose_name='Дата и время истечения токена')
+    used_at = models.DateTimeField(null=True, blank=True, verbose_name='Дата и время успешного использования токена')
+
+    class Meta:
+        verbose_name = 'Токен привязки Telegram'
+        verbose_name_plural = 'Токены привязки Telegram'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Токен для участника {self.user.username}'
