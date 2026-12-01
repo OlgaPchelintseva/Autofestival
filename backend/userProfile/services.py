@@ -13,16 +13,20 @@ def create_telegram_link_token(user, application):
     )
     return token
 
-def get_valid_telegram_link_token(token):
+def parse_telegram_link_token(token):
     try:
         token = UUID(str(token))
-    except (ValueError, TypeError):
-        return None
+    except (ValueError, TypeError) as e:
+        raise ValueError('Некорректный токен') from e
+    return token
 
+def get_valid_telegram_link_token(token):
+    token = parse_telegram_link_token(token)
     return TelegramLinkToken.objects.filter(token=token, used_at__isnull=True, expires_at__gt=timezone.now()).select_related('user', 'application').first()
 
 def link_telegram_account(token, telegram_id):
     try:
+        token = parse_telegram_link_token(token)
         with transaction.atomic():
             try:
                 token_tg = TelegramLinkToken.objects.select_for_update().get(token=token, used_at__isnull=True, expires_at__gt=timezone.now())
