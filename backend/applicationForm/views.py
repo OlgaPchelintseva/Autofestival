@@ -5,7 +5,7 @@ from django.db import transaction
 from django.utils import timezone
 from userProfile.permissions import IsOrganizer
 from .models import Application, ApplicationCar
-from .serializers import ApplicationSerializer, ApplicationCarStatusSerializer, ApplicationCarWriteSerializer
+from .serializers import ApplicationSerializer, ApplicationCarStatusSerializer, ApplicationCarWriteSerializer, ApplicationOrganizerSerializer
 
 def get_application(application_pk, user):
     return get_object_or_404(Application, pk=application_pk, user=user)
@@ -60,7 +60,7 @@ class ApplicationCarStatusUpdateView(generics.UpdateAPIView):
         serializer.save()
 
 class ApplicationListView(generics.ListAPIView):
-    serializer_class = ApplicationSerializer
+    serializer_class = ApplicationOrganizerSerializer
     permission_classes = (IsAuthenticated, IsOrganizer, )
 
     def get_queryset(self):
