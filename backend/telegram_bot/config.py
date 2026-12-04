@@ -8,7 +8,14 @@ from aiogram import Bot
 load_dotenv(Path(__file__).resolve().parent.parent / '.env')
 
 PROXY = "http://127.0.0.1:3066"
-BOT_TOKEN = getenv("TELEGRAM_BOT_TOKEN")
+
+DJANGO_API_URL = getenv('DJANGO_API_URL')
+if not DJANGO_API_URL:
+    raise ValueError('DJANGO_API_URL не найден')
+TELEGRAM_BOT_SECRET = getenv('TELEGRAM_BOT_SECRET')
+if not TELEGRAM_BOT_SECRET:
+    raise ValueError('TELEGRAM_BOT_SECRET не найден')
+BOT_TOKEN = getenv('TELEGRAM_BOT_TOKEN')
 if not BOT_TOKEN:
     raise ValueError('TELEGRAM_BOT_TOKEN не найден')
 
