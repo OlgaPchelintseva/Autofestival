@@ -1,6 +1,6 @@
 from datetime import timedelta
 from django.utils import timezone
-from .models import TelegramLinkToken
+from .models import TelegramLinkToken, Profile
 from uuid import UUID
 from django.db import transaction, IntegrityError
 
@@ -33,7 +33,10 @@ def link_telegram_account(token, telegram_id):
             except TelegramLinkToken.DoesNotExist as e:
                 raise ValueError('Токен недействителен или срок его действия истёк.') from e
 
-            profile = token_tg.user.profile
+            profile = Profile.objects.select_for_update().get(user=token_tg.user)
+            if profile.telegram_linked or profile.telegram_id is not None:
+                raise ValueError('К аккаунту Autofestival уже привязан Telegram. Сначала отвяжите предыдущий аккаунт')
+            
             profile.telegram_id = telegram_id
             profile.telegram_linked = True
             profile.save(update_fields=['telegram_id', 'telegram_linked'])
