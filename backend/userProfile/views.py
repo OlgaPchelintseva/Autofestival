@@ -57,3 +57,16 @@ class TelegramLinkView(APIView):
         except ValueError as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         return Response({'success': True, 'application_id': application.id}, status=status.HTTP_200_OK)
+
+class TelegramUnlinkView(APIView):
+    permission_classes = (IsAuthenticated, )
+
+    def patch(self, request):
+        profile = request.user.profile
+        if profile.telegram_linked and profile.telegram_id is not None:
+            profile.telegram_id = None
+            profile.telegram_linked = False
+            profile.save(update_fields=['telegram_id', 'telegram_linked'])
+            return Response({'detail': 'Аккаунт Telegram успешно отвязан от профиля.'}, status=status.HTTP_200_OK)
+        return Response({'error': 'К профилю не привязан аккаунт Telegram'}, status=status.HTTP_400_BAD_REQUEST) 
+           
