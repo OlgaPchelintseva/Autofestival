@@ -32,6 +32,10 @@ TELEGRAM_BOT_SECRET = os.environ.get('TELEGRAM_BOT_SECRET')
 if not TELEGRAM_BOT_SECRET:
     raise ValueError('TELEGRAM_BOT_SECRET не найден')
 
+TELEGRAM_BOT_USERNAME = os.environ.get('TELEGRAM_BOT_USERNAME')
+if not TELEGRAM_BOT_USERNAME:
+    raise ValueError('TELEGRAM_BOT_USERNAME не найден')
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
