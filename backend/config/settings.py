@@ -188,3 +188,5 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': timedelta(minutes=5),
     },
 }
+
+PROXY = {'http': 'http://127.0.0.1:3066', 'https': 'http://127.0.0.1:3066'}

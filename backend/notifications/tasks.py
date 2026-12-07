@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.db.models import F, Q, Count
 from django.db import transaction
 from datetime import timedelta
+import requests
 
 def lock_delivery(delivery_id):
     delivery = ResultDelivery.objects.get(id=delivery_id)
@@ -67,6 +68,16 @@ def update_publication_status(publication_id):
         publication.save(update_fields=['status'])
         return publication
 
+def send_email_notification(delivery):
+    email = delivery.application.user.email
+    subject = f'Результат рассмотрения заявки на автофестиваль {delivery.application.festival.name}'
+    message = 'Организатор рассмотрел вашу заявку, результат доступен в личном кабинете'
+    from_email = settings.DEFAULT_FROM_EMAIL
+    recipient_list = [email]
+
+    return send_mail(subject, message, from_email, recipient_list)
+    
+
 @shared_task
 def process_publication(publication_id):
     ''' Отправка массовой рассылки '''
@@ -80,19 +91,39 @@ def process_publication(publication_id):
 
         try:
             if delivery.channel == 'email':
-                email = delivery.application.user.email
-                subject = f'Результат рассмотрения заявки на автофестиваль {delivery.application.festival.name}'
-                message = 'Организатор рассмотрел вашу заявку, результат доступен в личном кабинете'
-                from_email = settings.DEFAULT_FROM_EMAIL
-                recipient_list = [email]
-                sent_count = send_mail(subject, message, from_email, recipient_list)
+                sent_count = send_email_notification(delivery)
                 if sent_count == 1:
                     update_delivery(delivery.id, ResultDelivery.Status.SENT)
                 else:
                     update_delivery(delivery.id, ResultDelivery.Status.FAILED, 'Письмо не было отправлено')
-            else:
-                update_delivery(delivery.id, ResultDelivery.Status.FAILED, 'Отправка через Телеграм пока не реализована')
-            
+
+            elif delivery.channel == 'telegram':
+                telegram_id = delivery.application.user.profile.telegram_id
+                if telegram_id:
+                    text = 'Организатор рассмотрел вашу заявку, результат доступен в личном кабинете'
+                    bot_token = settings.TELEGRAM_BOT_TOKEN
+                    url = f'https://api.telegram.org/bot{bot_token}/sendMessage'
+                    data = {'chat_id': telegram_id, 'text': text}
+
+                    sent_message = requests.post(url=url, json=data, proxies=settings.PROXY, timeout=30)
+                    sent_message.raise_for_status()
+
+                    answer = sent_message.json()
+                    if answer['ok']:
+                        update_delivery(delivery.id, ResultDelivery.Status.SENT)
+                    else:
+                        update_delivery(delivery.id, ResultDelivery.Status.FAILED, answer['description'])
+                
+                elif delivery.application.user.email:
+                    sent_count = send_email_notification(delivery)
+                    if sent_count == 1:
+                        update_delivery(delivery.id, ResultDelivery.Status.SENT)
+                    else:
+                        update_delivery(delivery.id, ResultDelivery.Status.FAILED, 'Письмо не было отправлено')
+                
+                else:
+                    update_delivery(delivery.id, ResultDelivery.Status.FAILED, 'Telegram не привязан к аккаунту, и email отсутствует.')
+
         except Exception as e:
             update_delivery(delivery.id, ResultDelivery.Status.FAILED, str(e))
 
