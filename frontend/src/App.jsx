@@ -1,0 +1,39 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import Layout from './components/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
+import OrganizerRoute from "./components/OrganizerRoute";
+import Login from './pages/Auth';
+import MyProfile from "./pages/MyProfile";
+import Cars from "./pages/Cars";
+import Home from "./pages/Home";
+import ManagerRoom from "./pages/ManagerRoom";
+import FestivalHistory from "./pages/FestivalHistory";
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/my-profile" element={<MyProfile />} />
+            <Route path="/cars" element={<Cars />} />
+          </Route>
+
+          <Route element={<OrganizerRoute />}>
+            <Route path="/manager-room" element={<ManagerRoom />} />
+            <Route path="/festivals/history" element={<FestivalHistory />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}

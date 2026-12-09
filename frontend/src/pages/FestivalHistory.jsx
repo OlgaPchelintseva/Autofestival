@@ -1,0 +1,54 @@
+import { useState, useEffect } from "react";
+import api from "../api/client";
+import formatDate from "../utils/formatDate";
+
+export default function FestivalHistory(){
+    const [listFestivals, setListFestivals] = useState([]);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        api.get('/api/festivals/history/')
+        .then((res) => setListFestivals(res.data))
+        .catch((err) => {if (err.response?.status !== 404){setError(err.response?.data?.detail || 'Не удалось загрузить список фестивалей')}});
+    }, [])
+
+    return (
+        <div>
+            {error ? <div>{error}</div> : (
+                <div>
+                    <h2>История проведения мероприятий</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Дата проведения</th>
+                                <th>Название</th>
+                                <th>Локация</th>
+                                <th>Начало регистрации</th>
+                                <th>Конец регистрации</th>
+                                <th>Стоимость билета</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {listFestivals.length > 0 ? (
+                                listFestivals.map((fest) => (
+                                    <tr key={fest.id}>
+                                        <td>{formatDate(fest.event_date)}</td>
+                                        <td>{fest.name}</td>
+                                        <td>{fest.location}</td>
+                                        <td>{formatDate(fest.registration_start)}</td>
+                                        <td>{formatDate(fest.registration_end)}</td>
+                                        <td>{fest.ticket_price} руб.</td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan={6}>История фестивалей пока пуста. Добавь первый фестиваль!</td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+        </div>
+    )
+}
