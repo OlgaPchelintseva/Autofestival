@@ -44,6 +44,9 @@ class FestivalUpdateView(generics.RetrieveUpdateAPIView):
     serializer_class = FestivalSerializer
     permission_classes = (IsAuthenticated, IsOrganizer, )
 
+    def get_queryset(self):
+        return Festival.objects.all()
+
     def perform_update(self, serializer):
         with transaction.atomic():
             if not serializer.validated_data.get('is_published', serializer.instance.is_published):

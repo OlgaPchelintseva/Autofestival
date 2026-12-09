@@ -31,7 +31,8 @@ export default function CurrentFestival(){
                     )}
                     <p>Место проведения: {festival.location}</p>
                     <p>{festival.description}</p>
-                    <p>Цена билета: {festival.ticket_price}</p>
+                    <p>Цена билета: {festival.ticket_price} руб.</p>
+                    {user && user.is_organizer && (<Link to={`/festivals/edit/${festival.id}`}>Редактировать</Link>)}
                 </div>
 
             )}

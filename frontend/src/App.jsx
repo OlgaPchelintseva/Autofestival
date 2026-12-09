@@ -10,6 +10,7 @@ import Home from "./pages/Home";
 import ManagerRoom from "./pages/ManagerRoom";
 import FestivalHistory from "./pages/FestivalHistory";
 import FestivalForm from "./pages/FestivalForm";
+import FestivalDetail from "./pages/FestivalDetail";
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="/festivals/history" element={<FestivalHistory />} />
               <Route path="/festivals/create" element={<FestivalForm />} />
               <Route path="/festivals/edit/:id" element={<FestivalForm />} />
+              <Route path="/festivals/:id" element={<FestivalDetail />} />
             </Route>
           </Route>
 

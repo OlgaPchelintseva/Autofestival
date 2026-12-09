@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import api from "../api/client";
 import formatDate from "../utils/formatDate";
 
@@ -33,7 +34,7 @@ export default function FestivalHistory(){
                                 listFestivals.map((fest) => (
                                     <tr key={fest.id}>
                                         <td>{formatDate(fest.event_date)}</td>
-                                        <td>{fest.name}</td>
+                                        <td><Link to={`/festivals/${fest.id}`}>{fest.name}</Link></td>
                                         <td>{fest.location}</td>
                                         <td>{formatDate(fest.registration_start)}</td>
                                         <td>{formatDate(fest.registration_end)}</td>
