@@ -9,30 +9,33 @@ import Cars from "./pages/Cars";
 import Home from "./pages/Home";
 import ManagerRoom from "./pages/ManagerRoom";
 import FestivalHistory from "./pages/FestivalHistory";
+import FestivalForm from "./pages/FestivalForm";
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
+        <Routes>
+          <Route path="/login" element={<Login />} />
 
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/my-profile" element={<MyProfile />} />
-            <Route path="/cars" element={<Cars />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/my-profile" element={<MyProfile />} />
+              <Route path="/cars" element={<Cars />} />
+            </Route>
+
+            <Route element={<OrganizerRoute />}>
+              <Route path="/manager-room" element={<ManagerRoom />} />
+              <Route path="/festivals/history" element={<FestivalHistory />} />
+              <Route path="/festivals/create" element={<FestivalForm />} />
+              <Route path="/festivals/edit/:id" element={<FestivalForm />} />
+            </Route>
           </Route>
 
-          <Route element={<OrganizerRoute />}>
-            <Route path="/manager-room" element={<ManagerRoom />} />
-            <Route path="/festivals/history" element={<FestivalHistory />} />
-          </Route>
-        </Route>
-
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </BrowserRouter>
     </AuthProvider>
   )
