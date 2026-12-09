@@ -1,7 +1,7 @@
 from rest_framework import generics
 from .serializers import FestivalSerializer
 from rest_framework.permissions import IsAuthenticated, AllowAny
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, ValidationError
 from userProfile.permissions import IsOrganizer
 from .models import Festival
 from django.utils import timezone
@@ -49,6 +49,9 @@ class FestivalUpdateView(generics.RetrieveUpdateAPIView):
 
     def perform_update(self, serializer):
         with transaction.atomic():
+            event_date = serializer.instance.event_date
+            if event_date <= timezone.localdate():
+                raise ValidationError({'detail': 'Данные прошедшего мероприятия невозможно обновить'})
             if not serializer.validated_data.get('is_published', serializer.instance.is_published):
                 serializer.save()
             else: 
