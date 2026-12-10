@@ -36,7 +36,7 @@ export function AuthProvider({children}){
         return login(username, password);
     };
 
-    const logout =async () => {
+    const logout = async () => {
         const refresh = localStorage.getItem('refresh_token');
         await api.post('/api/auth/logout/', {refresh}).catch(() => {}).finally(() => {
             localStorage.removeItem('access_token');
@@ -45,8 +45,20 @@ export function AuthProvider({children}){
         });
     };
 
+    const updateUser = async (formData) => {
+        const res = await api.patch('/api/auth/my-profile/', formData)
+        setUser((prev) => ({
+            ...prev,
+            first_name: res.data.first_name,
+            last_name: res.data.last_name,
+            email: res.data.email,
+            phone: res.data.phone,
+            city: res.data.city
+        }))
+    }
+
     return (
-        <AuthContext.Provider value={{user, loading, login, register, logout}}>
+        <AuthContext.Provider value={{user, loading, login, register, logout, updateUser}}>
             {children}
         </AuthContext.Provider>
     );
