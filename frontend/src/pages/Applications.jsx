@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import api from "../api/client";
 import formatDate from "../utils/formatDate";
+import { Link } from "react-router-dom";
 
 export default function Applications(){
     const [listApplications, setListApplications] = useState([]);
@@ -21,7 +22,9 @@ export default function Applications(){
                         <thead>
                             <tr>
                                 <th>№ заявки</th>
+                                <th>Мероприятие</th>
                                 <th>Имя участника</th>
+                                <th>Канал связи</th>
                                 <th>Дата подачи заявки</th>
                                 <th>Дата обновления заявки</th>
                                 <th>Автомобили</th>
@@ -33,8 +36,10 @@ export default function Applications(){
                             {listApplications.length > 0 ? (
                                 listApplications.map((applicate) => (
                                     <tr key={applicate.id}>
-                                        <td>{applicate.id}</td>
+                                        <td><Link to={`/applications/${applicate.id}`}>Заявка {applicate.id}</Link></td>
+                                        <td>{applicate.festival}</td>
                                         <td>{applicate.user.first_name} {applicate.user.last_name}</td>
+                                        {applicate.notify_channel === 'emal' ? <td>Email</td> : <td>Telegram</td>}
                                         <td>{formatDate(applicate.created_at)}</td>
                                         <td>{formatDate(applicate.updated_at)}</td>
                                         <td>{applicate.cars_info.length > 0 ? (
@@ -50,7 +55,7 @@ export default function Applications(){
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={7}>Список заявок пока пуст.</td>
+                                    <td colSpan={8}>Список заявок пока пуст.</td>
                                 </tr>
                             )}
                         </tbody>
