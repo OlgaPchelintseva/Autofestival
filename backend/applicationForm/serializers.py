@@ -3,6 +3,7 @@ from .models import Application, ApplicationCar
 from cars.models import Car
 from django.utils import timezone
 from django.db import transaction
+from django.contrib.auth.models import User
 
 class ApplicationCarStatusSerializer(serializers.ModelSerializer):
     class Meta:
@@ -76,8 +77,16 @@ class ApplicationSerializer(serializers.ModelSerializer):
                 )
         return application
 
+class ApplicationUserInfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('id', 'first_name', 'last_name')
+        read_only_fields = fields
+
+
 class ApplicationOrganizerSerializer(serializers.ModelSerializer):
     cars_info = ApplicationCarOrganizerSerializer(source='cars', many=True, read_only=True)
+    user = ApplicationUserInfoSerializer(read_only=True)
 
     class Meta:
         model = Application
