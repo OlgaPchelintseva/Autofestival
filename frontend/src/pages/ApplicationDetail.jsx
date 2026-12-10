@@ -33,8 +33,13 @@ export default function ApplicationDetail(){
                                 <p>{car.id}. {car.model} {car.brand}</p>
                                 <p>Год выпуска: {car.year}</p>
                                 <p>Гос. номер: {car.license_plate}</p>
-                                <p>Описание: </p>
-                                <p>Фотографии: </p>
+                                {car.description && <p>Описание: {car.description}</p>}
+                                <p>Фотографии:</p> 
+                                {car.images.length > 0 ? (
+                                    car.images.map((image) => (
+                                        <img key={image.id} src={image.image} alt="Фотография автомобиля" />
+                                    ))
+                                ) : (<p>фотографий нет</p>)}
                             </div>
                         ))
                     ) : (<p>Автомобилей нет</p>)}
