@@ -13,6 +13,12 @@ class ApplicationCarStatusSerializer(serializers.ModelSerializer):
 class ApplicationCarSerializer(serializers.ModelSerializer):
     class Meta:
         model = ApplicationCar
+        fields = ('id', 'application', 'car', 'published_status', 'brand', 'model', 'year', 'license_plate')
+        read_only_fields = fields
+
+class ApplicationCarOrganizerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ApplicationCar
         fields = ('id', 'application', 'car', 'status', 'brand', 'model', 'year', 'license_plate')
         read_only_fields = fields
 
@@ -69,6 +75,14 @@ class ApplicationSerializer(serializers.ModelSerializer):
                     license_plate=car.license_plate
                 )
         return application
+
+class ApplicationOrganizerSerializer(serializers.ModelSerializer):
+    cars_info = ApplicationCarOrganizerSerializer(source='cars', many=True, read_only=True)
+
+    class Meta:
+        model = Application
+        fields = ('id', 'user', 'festival', 'notify_channel', 'created_at', 'updated_at', 'payment_id', 'payment_status', 'paid_at', 'cars_info')
+        read_only_fields = fields
 
 class ApplicationCarWriteSerializer(serializers.ModelSerializer):
     car = serializers.PrimaryKeyRelatedField(queryset=Car.objects.all(), allow_null=False)

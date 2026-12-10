@@ -1,11 +1,14 @@
-from rest_framework import generics, serializers
+from rest_framework import generics, serializers, status
 from rest_framework.permissions import IsAuthenticated
 from django.shortcuts import get_object_or_404
 from django.db import transaction
 from django.utils import timezone
 from userProfile.permissions import IsOrganizer
 from .models import Application, ApplicationCar
-from .serializers import ApplicationSerializer, ApplicationCarStatusSerializer, ApplicationCarWriteSerializer
+from .serializers import ApplicationSerializer, ApplicationCarStatusSerializer, ApplicationCarWriteSerializer, ApplicationOrganizerSerializer
+from userProfile.services import create_telegram_link_token
+from rest_framework.response import Response
+from django.conf import settings
 
 def get_application(application_pk, user):
     return get_object_or_404(Application, pk=application_pk, user=user)
@@ -60,7 +63,7 @@ class ApplicationCarStatusUpdateView(generics.UpdateAPIView):
         serializer.save()
 
 class ApplicationListView(generics.ListAPIView):
-    serializer_class = ApplicationSerializer
+    serializer_class = ApplicationOrganizerSerializer
     permission_classes = (IsAuthenticated, IsOrganizer, )
 
     def get_queryset(self):
@@ -85,4 +88,18 @@ class ApplicationCreateView(generics.CreateAPIView):
     permission_classes = (IsAuthenticated, )
 
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+        with transaction.atomic():
+            application = serializer.save(user=self.request.user)
+            profile = self.request.user.profile
+            if serializer.validated_data['notify_channel'] == Application.NotifyChannel.TELEGRAM and not profile.telegram_linked and profile.telegram_id is None:
+                self.telegram_token = create_telegram_link_token(self.request.user, application)
+                
+    def create(self, request, *args, **kwargs):
+        self.telegram_token = None
+        response = super().create(request, *args, **kwargs)
+
+        if self.telegram_token is not None:
+            uuid = self.telegram_token.token
+            response.data['telegram_link'] = f'https://t.me/{settings.TELEGRAM_BOT_USERNAME}?start={uuid}'
+        return response
+    
