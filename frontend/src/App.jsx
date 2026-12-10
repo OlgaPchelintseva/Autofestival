@@ -11,6 +11,7 @@ import ManagerRoom from "./pages/ManagerRoom";
 import FestivalHistory from "./pages/FestivalHistory";
 import FestivalForm from "./pages/FestivalForm";
 import FestivalDetail from "./pages/FestivalDetail";
+import Applications from "./pages/Applications";
 
 export default function App() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
               <Route path="/festivals/create" element={<FestivalForm />} />
               <Route path="/festivals/edit/:id" element={<FestivalForm />} />
               <Route path="/festivals/:id" element={<FestivalDetail />} />
+              <Route path="/applications" element={<Applications />} />
             </Route>
           </Route>
 

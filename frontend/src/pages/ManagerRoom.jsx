@@ -8,6 +8,7 @@ export default function ManagerRoom(){
             <p>Управление автофестивалями и заявками участников</p>
             <Link to='/festivals/history'>История фестивалей</Link>
             <Link to='/festivals/create'>Добавить фестиваль</Link>
+            <Link to='/applications'>Список заявок</Link>
         </div>
     )
 }
