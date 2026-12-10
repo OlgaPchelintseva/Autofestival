@@ -16,9 +16,26 @@ export default function ApplicationDetail(){
         .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить заявку')});
     }, [id])
 
+    async function handleStatusChange(carId, newStatus){
+        try{
+            await api.patch(`/api/applications/${carId}/car-status/`, {'status': newStatus})
+            setApplication((prevApplication) =>({
+                ...prevApplication,
+                cars_info: prevApplication.cars_info.map((car) => {
+                    if (car.id === carId) {
+                        return {...car, status: newStatus}
+                    }
+                    return car;
+                })
+            }));
+        } catch (err){
+            setError(err.response?.data?.detail || 'Не удалось обновить статус');
+        }
+    }
+
     return(
         <div>
-            {error ? <div>{error}</div> : application && (
+            {application && (
                 <div>
                     <h2>Детали заявки №{application.id}</h2>
                     <p>Участник: {application.user.first_name} {application.user.last_name}</p>
@@ -30,21 +47,37 @@ export default function ApplicationDetail(){
                     {application.cars_info.length > 0 ? (
                         application.cars_info.map((car) => (
                             <div key={car.id}>
-                                <p>{car.id}. {car.model} {car.brand}</p>
-                                <p>Год выпуска: {car.year}</p>
-                                <p>Гос. номер: {car.license_plate}</p>
-                                {car.description && <p>Описание: {car.description}</p>}
-                                <p>Фотографии:</p> 
-                                {car.images.length > 0 ? (
-                                    car.images.map((image) => (
-                                        <img key={image.id} src={image.image} alt="Фотография автомобиля" />
-                                    ))
-                                ) : (<p>фотографий нет</p>)}
+                                <div>
+                                    <div>
+                                        <p>{car.id}. {car.model} {car.brand}</p>
+                                        <p>Год выпуска: {car.year}</p>
+                                        <p>Гос. номер: {car.license_plate}</p>
+                                        {car.description && <p>Описание: {car.description}</p>}
+                                    </div>
+                                    <div>
+                                        <p>Фотографии:</p> 
+                                        {car.images.length > 0 ? (
+                                            car.images.map((image) => (
+                                                <img key={image.id} src={image.image} alt="Фотография автомобиля" />
+                                            ))
+                                        ) : (<p>фотографий нет</p>)}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3>Статус автомобиля</h3>
+                                    <select value={car.status} onChange={(e) => handleStatusChange(car.id, e.target.value)}>
+                                        <option value="pending">На рассмотрении</option>
+                                        <option value="approved">Одобрен</option>
+                                        <option value="rejected">Отклонен</option>
+                                    </select>
+                                </div>
                             </div>
                         ))
                     ) : (<p>Автомобилей нет</p>)}
                 </div>
             )}
+            
+            {error && (<div>{error}</div>)}
         </div>
     )
 }
