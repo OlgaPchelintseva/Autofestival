@@ -1,3 +1,62 @@
+import { useEffect, useState } from "react";
+import api from "../api/client";
+import CarForm from "../components/CarForm";
+
 export default function Cars(){
+    const [error, setError] = useState('');    
+    const [listCars, setListCars] = useState([]);
+    const [isCreating, setIsCreating] = useState(false);
+
+    useEffect(() => {
+        api.get('/api/cars/')
+        .then((res) => setListCars(res.data))
+        .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить список автомобилей')})
+    }, [])
+
+        const handleCreateCar = async (data) => {
+            try {
+                await api.post('/api/cars/', data);
+                const res = await api.get('/api/cars/');
+                setListCars(res.data);
+                setIsCreating(false);
+                setError('');
+            } catch (err){
+                const data = err.response?.data;
+                if (data) {
+                    const messages = Object.values(data).flat().join('; ');
+                    setError(messages || 'Ошибка сохранения');
+                } else {
+                    setError('Нет связи с сервером');
+                }
+            }
+        };
     
+    function handleCancel() {
+        setIsCreating(false)
+    };
+
+    return (
+        <div>
+            {listCars.length > 0 ? (
+                listCars.map((car) => {
+                    const mainImage = car.images.find((image) => image.is_main === true);
+
+                    return (
+                        <div key={car.id}>
+                            <p>{car.brand} {car.model}</p>
+                            <p>{car.license_plate}</p>
+                            
+                            {mainImage ? (<img src={mainImage.image} alt={`${car.brand} ${car.model}`} />) : (<p>Фотографий нет</p>)}
+                        </div>
+                    )
+                })
+            ) : (<p>Автомобилей нет</p>)}
+
+            <button onClick={() => setIsCreating(true)}>Добавить автомобиль</button>
+            {isCreating && (
+                <CarForm onSubmit={handleCreateCar} error={error} setError={setError} onCancel={handleCancel}/>
+            )}
+            
+        </div>
+    )
 }
