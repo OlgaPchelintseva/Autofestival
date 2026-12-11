@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/client";
 import CarForm from "../components/CarForm";
+import CarImages from "../components/CarImages";
 
 export default function Cars(){
     const [error, setError] = useState('');    
     const [listCars, setListCars] = useState([]);
     const [isCreating, setIsCreating] = useState(false);
+    const [images, setImages] = useState([]);
 
     useEffect(() => {
         api.get('/api/cars/')
@@ -14,26 +16,35 @@ export default function Cars(){
         .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить список автомобилей')})
     }, [])
 
-        const handleCreateCar = async (data) => {
-            try {
-                await api.post('/api/cars/', data);
-                const res = await api.get('/api/cars/');
-                setListCars(res.data);
-                setIsCreating(false);
-                setError('');
-            } catch (err){
-                const data = err.response?.data;
-                if (data) {
-                    const messages = Object.values(data).flat().join('; ');
-                    setError(messages || 'Ошибка сохранения');
-                } else {
-                    setError('Нет связи с сервером');
-                }
+    const handleCreateCar = async (data) => {
+        try {
+            const carResponse = await api.post('/api/cars/', data);
+            const carId = carResponse.data.id;
+            for (const file of images) {
+                const formData = new FormData();
+                formData.append('image', file);
+                await api.post(`/api/cars/${carId}/images/`, formData);
             }
-        };
+
+            const res = await api.get('/api/cars/');
+            setListCars(res.data);
+            setImages([]);
+            setIsCreating(false);
+            setError('');
+        } catch (err){
+            const data = err.response?.data;
+            if (data) {
+                const messages = Object.values(data).flat().join('; ');
+                setError(messages || 'Ошибка сохранения');
+            } else {
+                setError('Нет связи с сервером');
+            }
+        }
+    };
     
     function handleCancel() {
-        setIsCreating(false)
+        setIsCreating(false);
+        setImages([]);
         setError('');
     };
 
@@ -56,7 +67,10 @@ export default function Cars(){
 
             <button onClick={() => setIsCreating(true)}>Добавить автомобиль</button>
             {isCreating && (
-                <CarForm onSubmit={handleCreateCar} error={error} setError={setError} onCancel={handleCancel}/>
+                <div>
+                    <CarForm onSubmit={handleCreateCar} error={error} setError={setError} onCancel={handleCancel}/>
+                    <CarImages onSelectedImagesChange={setImages} error={error} setError={setError}/>
+                </div>
             )}
 
         </div>

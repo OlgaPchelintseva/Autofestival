@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../api/client";
 import { useParams } from "react-router-dom";
 import CarForm from "../components/CarForm";
+import CarImages from "../components/CarImages";
 
 export default function CarDetail(){
     const [car, setCar] = useState(null);
@@ -39,6 +40,11 @@ export default function CarDetail(){
         setError('');
     };
 
+    const refreshCar = async () => {
+        const res = await api.get(`/api/cars/${id}/`);
+        setCar(res.data);
+    };
+
     if (!car) {
         return <p>{error || 'Загрузка автомобиля...'}</p>;
     }
@@ -49,6 +55,7 @@ export default function CarDetail(){
                 <div>
                     <h2>Редактирование автомобиля</h2>
                     <CarForm initialData={car} onSubmit={handleEditCar} onCancel={handleCancel} error={error} setError={setError} />
+                    <CarImages images={car.images} carId={car.id} error={error} setError={setError} onImagesChange={refreshCar} />
                 </div>
             ) : (
                 <div>

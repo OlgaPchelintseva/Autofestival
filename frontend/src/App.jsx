@@ -11,8 +11,8 @@ import ManagerRoom from "./pages/ManagerRoom";
 import FestivalHistory from "./pages/FestivalHistory";
 import FestivalForm from "./pages/FestivalForm";
 import FestivalDetail from "./pages/FestivalDetail";
-import Applications from "./pages/Applications";
-import ApplicationDetail from "./pages/ApplicationDetail";
+import Applications from "./pages/ApplicationsOrganizer";
+import ApplicationDetail from "./pages/ApplicationDetailOrganizer";
 import CarDetail from "./pages/CarDetail";
 
 export default function App() {

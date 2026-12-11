@@ -80,7 +80,7 @@ class CarImageSetMainView(generics.GenericAPIView):
     def get_queryset(self):
         return CarImage.objects.filter(car__user=self.request.user, car_id=self.kwargs['car_pk'])
 
-    def post(self, request):
+    def post(self, request, car_pk, pk):
         image = self.get_object()
         with transaction.atomic():
             image.car.images.filter(is_main=True).update(is_main=False)
@@ -95,9 +95,9 @@ class CarImageReorderView(generics.GenericAPIView):
     def get_queryset(self):
         return CarImage.objects.filter(car__user=self.request.user, car_id=self.kwargs['car_pk'])
 
-    def post(self, request):
+    def post(self, request, car_pk):
         image_ids = request.data.get('images')
-        car = get_car(self.kwargs['car_pk'], self.request.user)
+        car = get_car(car_pk, self.request.user)
 
         if image_ids is None or not isinstance(image_ids, list):
             raise serializers.ValidationError('Некорректные данные.')
