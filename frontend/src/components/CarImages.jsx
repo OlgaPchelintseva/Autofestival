@@ -144,27 +144,40 @@ export default function CarImages({images=[], carId, onImagesChange, error, setE
 };
 
     return (
-        <>
-            {selectedImages.length > 0 && carId && (<button type="button" onClick={handleUploadImages}>Загрузить фотографии</button>)}
-            <label>
+        <div className="images-section">
+            {selectedImages.length > 0 && carId && (<button className="btn" type="button" onClick={handleUploadImages}>Загрузить фотографии</button>)}
+            <label className="file-label">
                 Выбрать фотографии:
                 <input type="file" multiple onChange={handleImageChange} accept="image/jpeg,image/png,image/webp" />
             </label>
-            <h3>Загруженные фотографии</h3>
+
+            <h3 className="section-title">Загруженные фотографии</h3>
             {orderedImages.length > 0 ? (
-                orderedImages.map((image) => (
-                    <div key={image.id} draggable='true' onDragStart={() => handleDragStart(image)} onDragOver={(e) => handleDragOver(image, e)} onDrop={(e) => handleDrop(e)}>
-                        <img src={image.image} alt="Фотография автомобиля" />
-                        {image.is_main && <p>Главная фотография</p>}
-                        <button type="button" onClick={() => handleDeleteImage(image.id)}>❌</button>
-                    </div>
-                ))
+                <div className="image-card">
+                    {orderedImages.map((image) => (
+                        <div key={image.id} draggable='true' onDragStart={() => handleDragStart(image)} onDragOver={(e) => handleDragOver(image, e)} onDrop={(e) => handleDrop(e)}>
+                            <img src={image.image} alt="Фотография автомобиля" />
+                            {image.is_main && <p className="main-image-label">Главная фотография</p>}
+                            <button className="btn-delete" type="button" onClick={() => handleDeleteImage(image.id)}>❌</button>
+                        </div>
+                    ))}
+                </div>
             ) : (<p>Фотографий пока нет</p>)}
-            {imageUrls.length > 0 && <h3>Предварительный просмотр новых фотографий</h3>}
-            {imageUrls.map((image) => (
-                    <img key={image} src={image} alt="Предварительный просмотр фотографии" />
-                ))}
-            {error && <p>{error}</p>}
-        </>
+
+            {imageUrls.length > 0 && ( 
+                <>
+                    <h3 className="section-title">Предварительный просмотр новых фотографий</h3>
+                    <div className="images-list">
+                        {imageUrls.map((image) => (
+                            <div className="image-card" key={image}>
+                                <img src={image} alt="Предварительный просмотр фотографии" />
+                            </div>
+                        ))}
+                    </div>
+                </>
+            )}
+
+            {error && <p className="message-error">{error}</p>}
+        </div>
     )
 }

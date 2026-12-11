@@ -34,27 +34,29 @@ export default function ApplicationDetail(){
     }
 
     return(
-        <div>
+        <div className="page-container">
             {application && (
-                <div>
-                    <h2>Детали заявки №{application.id}</h2>
-                    <p>Участник: {application.user.first_name} {application.user.last_name}</p>
-                    <p>Канал связи: {application.notify_channel === 'email' ? 'Email' : 'Telegram'}</p>
-                    <p>Дата подачи заявки: {formatDate(application.created_at)}</p>
-                    {application.updated_at && <p>Время обновления заявки: {formatDate(application.updated_at)}</p>}
-                    <p>{application.payment_status === 'paid' ? 'Оплачено' : 'Не оплачено'}</p>
-                    {application.paid_at && <p>Дата оплаты: {formatDate(application.paid_at)}</p>}
+                <div className="content-card">
+                    <h2 className="page-title">Детали заявки №{application.id}</h2>
+                    <div className="info-section">
+                        <p>Участник: {application.user.first_name} {application.user.last_name}</p>
+                        <p>Канал связи: {application.notify_channel === 'email' ? 'Email' : 'Telegram'}</p>
+                        <p>Дата подачи заявки: {formatDate(application.created_at)}</p>
+                        {application.updated_at && <p>Время обновления заявки: {formatDate(application.updated_at)}</p>}
+                        <p>{application.payment_status === 'paid' ? 'Оплачено' : 'Не оплачено'}</p>
+                        {application.paid_at && <p>Дата оплаты: {formatDate(application.paid_at)}</p>}
+                    </div>
                     {application.cars_info.length > 0 ? (
-                        application.cars_info.map((car) => (
-                            <div key={car.id}>
-                                <div>
-                                    <div>
+                        <div className="cars-list">
+                            {application.cars_info.map((car) => (
+                                <div className="car-card" key={car.id}>
+                                    <div className="car-info">
                                         <p>{car.id}. {car.model} {car.brand}</p>
                                         <p>Год выпуска: {car.year}</p>
                                         <p>Гос. номер: {car.license_plate}</p>
                                         {car.description && <p>Описание: {car.description}</p>}
                                     </div>
-                                    <div>
+                                    <div className="car-photos">
                                         <p>Фотографии:</p> 
                                         {car.images.length > 0 ? (
                                             car.images.map((image) => (
@@ -62,22 +64,23 @@ export default function ApplicationDetail(){
                                             ))
                                         ) : (<p>фотографий нет</p>)}
                                     </div>
+                                    <div className="status-section">
+                                        <h3>Статус автомобиля</h3>
+                                        <select value={car.status} onChange={(e) => handleStatusChange(car.id, e.target.value)}>
+                                            <option value="pending">На рассмотрении</option>
+                                            <option value="approved">Одобрен</option>
+                                            <option value="rejected">Отклонен</option>
+                                        </select>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h3>Статус автомобиля</h3>
-                                    <select value={car.status} onChange={(e) => handleStatusChange(car.id, e.target.value)}>
-                                        <option value="pending">На рассмотрении</option>
-                                        <option value="approved">Одобрен</option>
-                                        <option value="rejected">Отклонен</option>
-                                    </select>
-                                </div>
-                            </div>
-                        ))
+                            ))}
+                        </div>
                     ) : (<p>Автомобилей нет</p>)}
+                    
                 </div>
             )}
             
-            {error && (<div>{error}</div>)}
+            {error && (<div className="message-error">{error}</div>)}
         </div>
     )
 }

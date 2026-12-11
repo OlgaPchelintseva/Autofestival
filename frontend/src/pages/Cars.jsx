@@ -49,30 +49,31 @@ export default function Cars(){
     };
 
     return (
-        <div>
-            {listCars.length > 0 ? (
-                listCars.map((car) => {
-                    const mainImage = car.images.find((image) => image.is_main === true);
+        <div className="page-container">
+            <div className="cars-list">
+                {listCars.length > 0 ? (
+                    listCars.map((car) => {
+                        const mainImage = car.images.find((image) => image.is_main === true);
 
-                    return (
-                        <div key={car.id}>
-                            <p><Link to={`/cars/${car.id}`}>{car.brand} {car.model}</Link></p>
-                            <p>{car.license_plate}</p>
-                            
-                            {mainImage ? (<img src={mainImage.image} alt={`${car.brand} ${car.model}`} />) : (<p>Фотографий нет</p>)}
-                        </div>
-                    )
-                })
-            ) : (<p>Автомобилей нет</p>)}
+                        return (
+                            <div className="car-card" key={car.id}>
+                                <p><Link to={`/cars/${car.id}`}>{car.brand} {car.model}</Link></p>
+                                <p>{car.license_plate}</p>
+                                
+                                {mainImage ? (<img className="car-photo" src={mainImage.image} alt={`${car.brand} ${car.model}`} />) : (<p>Фотографий нет</p>)}
+                            </div>
+                        )
+                    })
+                ) : (<p>Автомобилей нет</p>)}
+            </div>
 
-            <button onClick={() => setIsCreating(true)}>Добавить автомобиль</button>
+            <button className="btn" onClick={() => setIsCreating(true)}>Добавить автомобиль</button>
             {isCreating && (
-                <div>
+                <div className="content-card">
                     <CarForm onSubmit={handleCreateCar} error={error} setError={setError} onCancel={handleCancel}/>
                     <CarImages onSelectedImagesChange={setImages} error={error} setError={setError}/>
                 </div>
             )}
-
         </div>
     )
 }

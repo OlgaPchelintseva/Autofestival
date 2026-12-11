@@ -18,21 +18,22 @@ export default function CurrentFestival(){
     const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Novosibirsk'})
 
     return(
-        <div>
-            {error ? <div>{error}</div> : festival && (
-                <div>
-                    <h3>{festival.name}</h3>
-                    <h4>{formatDate(festival.event_date)}</h4>
+        <div className="page-container">
+            {error ? <div className="message-error">{error}</div> : festival && (
+                <div className="festival-card">
+                    <h2 className="page-title">{festival.name}</h2>
+                    <h3 className="festival-date">{formatDate(festival.event_date)}</h3>
+
                     {festival.registration_end >= today && today >= festival.registration_start && (
-                        <div>
+                        <div className="registration-block">
                             <p>Регистрация открыта до {formatDate(festival.registration_end)}</p>
-                            {user ? (<Link to="">Подать заявку</Link>) : (<Link to="/login">Подать заявку</Link>)}
+                            {user ? (<Link className="btn" to="">Подать заявку</Link>) : (<Link className="btn" to="/login">Подать заявку</Link>)}
                         </div>
                     )}
-                    <p>Место проведения: {festival.location}</p>
+                    <p><strong>Место проведения: </strong>{festival.location}</p>
                     <p>{festival.description}</p>
-                    <p>Цена билета: {festival.ticket_price} руб.</p>
-                    {user && user.is_organizer && (<Link to={`/festivals/edit/${festival.id}`}>Редактировать</Link>)}
+                    <p><strong>Цена билета: </strong>{festival.ticket_price} руб.</p>
+                    {user && user.is_organizer && (<Link className="btn btn-secondary" to={`/festivals/edit/${festival.id}`}>Редактировать</Link>)}
                 </div>
 
             )}

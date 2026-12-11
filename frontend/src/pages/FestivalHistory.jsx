@@ -14,40 +14,42 @@ export default function FestivalHistory(){
     }, [])
 
     return (
-        <div>
-            {error ? <div>{error}</div> : (
-                <div>
-                    <h2>История проведения мероприятий</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Дата проведения</th>
-                                <th>Название</th>
-                                <th>Локация</th>
-                                <th>Начало регистрации</th>
-                                <th>Конец регистрации</th>
-                                <th>Стоимость билета</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {listFestivals.length > 0 ? (
-                                listFestivals.map((fest) => (
-                                    <tr key={fest.id}>
-                                        <td>{formatDate(fest.event_date)}</td>
-                                        <td><Link to={`/festivals/${fest.id}`}>{fest.name}</Link></td>
-                                        <td>{fest.location}</td>
-                                        <td>{formatDate(fest.registration_start)}</td>
-                                        <td>{formatDate(fest.registration_end)}</td>
-                                        <td>{fest.ticket_price} руб.</td>
-                                    </tr>
-                                ))
-                            ) : (
+        <div className="page-container">
+            {error ? <div className="message-error">{error}</div> : (
+                <div className="content-card">
+                    <h2 className="page-title">История проведения мероприятий</h2>
+                    <div className="table-wrapper">
+                        <table className="data-table">
+                            <thead>
                                 <tr>
-                                    <td colSpan={6}>История фестивалей пока пуста. Добавь первый фестиваль!</td>
+                                    <th>Дата проведения</th>
+                                    <th>Название</th>
+                                    <th>Локация</th>
+                                    <th>Начало регистрации</th>
+                                    <th>Конец регистрации</th>
+                                    <th>Стоимость билета</th>
                                 </tr>
-                            )}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {listFestivals.length > 0 ? (
+                                    listFestivals.map((fest) => (
+                                        <tr key={fest.id}>
+                                            <td>{formatDate(fest.event_date)}</td>
+                                            <td><Link to={`/festivals/${fest.id}`}>{fest.name}</Link></td>
+                                            <td>{fest.location}</td>
+                                            <td>{formatDate(fest.registration_start)}</td>
+                                            <td>{formatDate(fest.registration_end)}</td>
+                                            <td>{fest.ticket_price} руб.</td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan={6}>История фестивалей пока пуста. Добавь первый фестиваль!</td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             )}
         </div>

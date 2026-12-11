@@ -68,14 +68,14 @@ export default function Login() {
     };
 
     return (
-        <div>
-            <div>
-                <h1>MIDDAY</h1>
-                <div>
+        <div className="auth-page">
+            <div className="auth-card">
+                <h1 className="auth-logo">MIDDAY</h1>
+                <div className="auth-tabs">
                     <button onClick={() => setMode('login')}>Вход</button>
                     <button onClick={() => setMode('register')}>Регистрация</button>
                 </div>
-                <form onSubmit={handleSubmit}>
+                <form className="app-form" onSubmit={handleSubmit}>
                     <label>
                         Логин
                         <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3} />
@@ -116,9 +116,9 @@ export default function Login() {
                         </label>
                     )}
                     
-                    {error && <div>{error}</div>}
+                    {error && <div className="message-error">{error}</div>}
 
-                    <button type="submit" disabled={loading}>
+                    <button className="btn" type="submit" disabled={loading}>
                         {loading ? '...' : mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
                     </button>
                 </form>

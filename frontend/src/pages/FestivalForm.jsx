@@ -64,48 +64,50 @@ export default function FestivalForm() {
     };
 
     return (
-        <div>
-            {id ? <h2>Редактирование фестиваля</h2> : <h2>Создание фестиваля</h2>}
-            <form onSubmit={handleSubmit}>
-                <label>
-                    Название мероприятия
-                    <input type="text" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} required minLength={6} />
-                </label>
-                <label>
-                    Локация
-                    <input type="text" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} required />
-                </label>
-                <label>
-                    Дата мероприятия
-                    <input type="date" value={formData.event_date} onChange={(e) => setFormData({...formData, event_date: e.target.value})} required />
-                </label>
-                <label>
-                    Дата начала регистрации заявок
-                    <input type="date" value={formData.registration_start} onChange={(e) => setFormData({...formData, registration_start: e.target.value})} required />
-                </label>
-                <label>
-                    Дата окончания регистрации заявок
-                    <input type="date" value={formData.registration_end} onChange={(e) => setFormData({...formData, registration_end: e.target.value})} required />
-                </label>
-                <label>
-                    Стоимость входного билета
-                    <input type="number" value={formData.ticket_price} onChange={(e) => setFormData({...formData, ticket_price: e.target.value})} />
-                </label>
-                <label>
-                    Описание мероприятия
-                    <textarea value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} />
-                </label>
-                <label>
-                    Опубликовать
-                    <input type="checkbox" checked={formData.is_published} onChange={(e) => setFormData({...formData, is_published: e.target.checked})} />
-                </label>
+        <div className="page-container">
+            <div className="content-card">
+                <h2 className="page-title">{id ? 'Редактирование фестиваля' : 'Создание фестиваля'}</h2>
+                <form className="app-form" onSubmit={handleSubmit}>
+                    <label>
+                        Название мероприятия
+                        <input type="text" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} required minLength={6} />
+                    </label>
+                    <label>
+                        Локация
+                        <input type="text" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} required />
+                    </label>
+                    <label>
+                        Дата мероприятия
+                        <input type="date" value={formData.event_date} onChange={(e) => setFormData({...formData, event_date: e.target.value})} required />
+                    </label>
+                    <label>
+                        Дата начала регистрации заявок
+                        <input type="date" value={formData.registration_start} onChange={(e) => setFormData({...formData, registration_start: e.target.value})} required />
+                    </label>
+                    <label>
+                        Дата окончания регистрации заявок
+                        <input type="date" value={formData.registration_end} onChange={(e) => setFormData({...formData, registration_end: e.target.value})} required />
+                    </label>
+                    <label>
+                        Стоимость входного билета
+                        <input type="number" value={formData.ticket_price} onChange={(e) => setFormData({...formData, ticket_price: e.target.value})} />
+                    </label>
+                    <label>
+                        Описание мероприятия
+                        <textarea value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} />
+                    </label>
+                    <label className="checkbox-label">
+                        Опубликовать
+                        <input type="checkbox" checked={formData.is_published} onChange={(e) => setFormData({...formData, is_published: e.target.checked})} />
+                    </label>
 
-                {error && <div>{error}</div>}
+                    {error && <div className="message-error">{error}</div>}
 
-                <button type="submit" disabled={loading}>
-                    {loading ? '...' : 'Сохранить'}
-                </button>
-            </form>
+                    <button className="btn" type="submit" disabled={loading}>
+                        {loading ? '...' : 'Сохранить'}
+                    </button>
+                </form>
+            </div>
         </div>
     )
 }

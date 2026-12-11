@@ -11,22 +11,22 @@ export default function Layout() {
     };
 
     return (
-        <div>
-            <header>
-                <Link to="/">MIDDAY</Link>
+        <div className='app'>
+            <header className='header'>
+                <Link to="/" className='header-logo'>MIDDAY</Link>
                 {user && (
-                    <nav>
+                    <nav className='header-nav'>
                         <Link to="/my-profile">Личный кабинет</Link>
                         <Link to="/cars">Мой гараж</Link>
                         {user.is_organizer && (
                             <Link to="/manager-room">Кабинет организатора</Link>
                         )}
-                        <span>{user.username}</span>
-                        <button onClick={handleLogout}>Выйти</button>
+                        <span className='header-username'>{user.username}</span>
+                        <button className='btn' onClick={handleLogout}>Выйти</button>
                     </nav>
                 )}
             </header>
-            <main>
+            <main className='main'>
                 <Outlet />
             </main>
         </div>

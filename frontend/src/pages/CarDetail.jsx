@@ -50,28 +50,31 @@ export default function CarDetail(){
     }
 
     return(
-        <div>
+        <div className="page-container">
             {isEditing ? (
-                <div>
-                    <h2>Редактирование автомобиля</h2>
+                <div className="content-card">
+                    <h2 className="page-title">Редактирование автомобиля</h2>
                     <CarForm initialData={car} onSubmit={handleEditCar} onCancel={handleCancel} error={error} setError={setError} />
                     <CarImages images={car.images} carId={car.id} error={error} setError={setError} onImagesChange={refreshCar} />
                 </div>
             ) : (
-                <div>
-                    <h2>{car.brand} {car.model}</h2>
-                    <p>Год выпуска: {car.year}</p>
-                    <p>Госномер: {car.license_plate}</p>
-                    <p>Описание: {car.description}</p>
-                    <div>
-                        <p>Фотографии: </p>
+                <div className="content-card">
+                    <h2 className="page-title">{car.brand} {car.model}</h2>
+                    <div className="info-section">
+                        <p>Год выпуска: {car.year}</p>
+                        <p>Госномер: {car.license_plate}</p>
+                        <p>Описание: {car.description}</p>
+                    </div>
+                    <div className="car-photos">
+                        <h3 className="section-title">Фотографии</h3>
                         {car.images.length > 0 ? (
                             car.images.map((image) => (
-                                <img key={image.id} src={image.image} alt={`${car.brand} ${car.model}`} />
+                                <img className="car-photo" key={image.id} src={image.image} alt={`${car.brand} ${car.model}`} />
                             ))
                         ) : (<p>Фотографий нет</p>)}
                     </div>
-                    <button onClick={() => setIsEditing(true)}>Редактировать</button>
+
+                    <button className="btn" onClick={() => setIsEditing(true)}>Редактировать</button>
                 </div>
             )}
         </div>
