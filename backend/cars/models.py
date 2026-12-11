@@ -35,6 +35,7 @@ class CarImage(models.Model):
                 name='one_main_image_per_car'
             )
         ]
+        ordering = ['-is_main', 'order']
 
     def __str__(self):
         return f'Фотография автомобиля: {self.car}'

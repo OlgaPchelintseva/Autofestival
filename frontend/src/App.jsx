@@ -13,6 +13,7 @@ import FestivalForm from "./pages/FestivalForm";
 import FestivalDetail from "./pages/FestivalDetail";
 import Applications from "./pages/Applications";
 import ApplicationDetail from "./pages/ApplicationDetail";
+import CarDetail from "./pages/CarDetail";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/my-profile" element={<MyProfile />} />
               <Route path="/cars" element={<Cars />} />
+              <Route path="/cars/:id" element={<CarDetail />} />
             </Route>
 
             <Route element={<OrganizerRoute />}>

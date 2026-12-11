@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api/client";
 import CarForm from "../components/CarForm";
 
@@ -33,6 +34,7 @@ export default function Cars(){
     
     function handleCancel() {
         setIsCreating(false)
+        setError('');
     };
 
     return (
@@ -43,7 +45,7 @@ export default function Cars(){
 
                     return (
                         <div key={car.id}>
-                            <p>{car.brand} {car.model}</p>
+                            <p><Link to={`/cars/${car.id}`}>{car.brand} {car.model}</Link></p>
                             <p>{car.license_plate}</p>
                             
                             {mainImage ? (<img src={mainImage.image} alt={`${car.brand} ${car.model}`} />) : (<p>Фотографий нет</p>)}
@@ -56,7 +58,7 @@ export default function Cars(){
             {isCreating && (
                 <CarForm onSubmit={handleCreateCar} error={error} setError={setError} onCancel={handleCancel}/>
             )}
-            
+
         </div>
     )
 }
