@@ -17,6 +17,12 @@ export default function CurrentFestival(){
     
     const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Novosibirsk'})
 
+    const isRegistrationOpen = festival && 
+                            festival.registration_start <= today &&
+                            festival.registration_end >= today &&
+                            festival.event_date > today &&
+                            festival.is_published;
+
     return(
         <div className="page-container">
             {error ? <div className="message-error">{error}</div> : festival && (
@@ -24,15 +30,20 @@ export default function CurrentFestival(){
                     <h2 className="page-title">{festival.name}</h2>
                     <h3 className="festival-date">{formatDate(festival.event_date)}</h3>
 
-                    {festival.registration_end >= today && today >= festival.registration_start && (
+                    {isRegistrationOpen && (
                         <div className="registration-block">
                             <p>Регистрация открыта до {formatDate(festival.registration_end)}</p>
-                            {user ? (<Link className="btn" to="">Подать заявку</Link>) : (<Link className="btn" to="/login">Подать заявку</Link>)}
+                            {user ? (
+                                <Link to='/application/create' className="btn">Подать заявку на участие</Link>
+                            ) : (
+                                <Link to='/login' className="btn">Подать заявку на участие</Link>
+                            )}
                         </div>
                     )}
                     <p><strong>Место проведения: </strong>{festival.location}</p>
                     <p>{festival.description}</p>
                     <p><strong>Цена билета: </strong>{festival.ticket_price} руб.</p>
+
                     {user && user.is_organizer && (<Link className="btn btn-secondary" to={`/festivals/edit/${festival.id}`}>Редактировать</Link>)}
                 </div>
 

@@ -1,7 +1,7 @@
 export default function formatDate(isoDate) {
     if (!isoDate) return '';
 
-    const [year, month, day] = isoDate.split('-');
+    const [year, month, day] = isoDate.slice(0, 10).split('-');
 
     const date = new Date(
         Number(year),

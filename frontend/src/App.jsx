@@ -14,6 +14,7 @@ import FestivalDetail from "./pages/FestivalDetail";
 import Applications from "./pages/ApplicationsOrganizer";
 import ApplicationDetail from "./pages/ApplicationDetailOrganizer";
 import CarDetail from "./pages/CarDetail";
+import ApplicationCreate from "./pages/ApplicationCreate";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
               <Route path="/my-profile" element={<MyProfile />} />
               <Route path="/cars" element={<Cars />} />
               <Route path="/cars/:id" element={<CarDetail />} />
+              <Route path="/application/create" element={<ApplicationCreate />} />
             </Route>
 
             <Route element={<OrganizerRoute />}>
