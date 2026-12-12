@@ -14,6 +14,7 @@ export default function Layout() {
         <div className='app'>
             <header className='header'>
                 <Link to="/" className='header-logo'>MIDDAY</Link>
+                {!user && (<nav className='header-nav btn'><Link to='/login'>Войти</Link></nav>)}
                 {user && (
                     <nav className='header-nav'>
                         <Link to="/my-profile">Личный кабинет</Link>
