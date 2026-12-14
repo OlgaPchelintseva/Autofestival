@@ -24,3 +24,5 @@ api.interceptors.response.use((response) => response, (error) => {
 })
 
 export default api;
+
+export const MEDIA_URL = import.meta.env.VITE_MEDIA_URL || '';

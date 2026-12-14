@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import api from "../api/client";
+import api, { MEDIA_URL } from "../api/client";
 import formatDate from "../utils/formatDate";
 
 
@@ -33,6 +33,10 @@ export default function ApplicationDetail(){
         }
     }
 
+    console.log('MEDIA_URL:', MEDIA_URL);
+    console.log('Image path:', application?.cars_info[0]?.images[0]?.image);
+    console.log('Full image URL:', `${MEDIA_URL}${application?.cars_info[0]?.images[0]?.image}`);
+
     return(
         <div className="page-container">
             {application && (
@@ -51,7 +55,7 @@ export default function ApplicationDetail(){
                             {application.cars_info.map((car) => (
                                 <div className="car-card" key={car.id}>
                                     <div className="car-info">
-                                        <p>{car.id}. {car.model} {car.brand}</p>
+                                        <p>{car.model} {car.brand}</p>
                                         <p>Год выпуска: {car.year}</p>
                                         <p>Гос. номер: {car.license_plate}</p>
                                         {car.description && <p>Описание: {car.description}</p>}
@@ -60,7 +64,7 @@ export default function ApplicationDetail(){
                                         <p>Фотографии:</p> 
                                         {car.images.length > 0 ? (
                                             car.images.map((image) => (
-                                                <img key={image.id} src={image.image} alt="Фотография автомобиля" />
+                                                <img key={image.id} src={`${MEDIA_URL}${image.image}`} alt="Фотография автомобиля" />
                                             ))
                                         ) : (<p>фотографий нет</p>)}
                                     </div>
