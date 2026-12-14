@@ -8,6 +8,8 @@ export default function ApplicationCreate(){
     const [notifyChannel, setNotifyChannel] = useState('email');
     const [error, setError] = useState('');
     const [festival, setFestival] = useState(null);
+    const [telegramLink, setTelegramLink] = useState('');
+    const [showTelegramModal, setShowTelegramModal] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -52,11 +54,18 @@ export default function ApplicationCreate(){
         };
 
         try {
-            await api.post('/api/applications/create/', data);
-            setError('');
-            setSelectedCars([]);
+            const res = await api.post('/api/applications/create/', data);
 
-            navigate('/my-profile');
+                setError('');
+                setSelectedCars([]);
+
+            if (res.data.telegram_link){
+                setTelegramLink(res.data.telegram_link);
+                setShowTelegramModal(true);
+
+            } else {
+                navigate('/my-profile');
+            }
         } catch (err){
             const data = err.response?.data;
             if (data) {
@@ -71,7 +80,7 @@ export default function ApplicationCreate(){
 
     return (
         <>
-            {festival && (
+            {festival && !showTelegramModal && (
                 <form onSubmit={handleSubmit}>
                     <h2>Регистрация заявки на участие в {festival.name}</h2>
                     <div>
@@ -96,6 +105,16 @@ export default function ApplicationCreate(){
 
                     {error && <div className="message-error">{error}</div>}
                 </form>
+            )}
+
+            {showTelegramModal && (
+                <div className="modal-overlay">
+                    <div className="modal">
+                        <p>Для получения уведомлений о результате рассмотрения заявки подключите Telegram</p>
+                        <a href={telegramLink} target="_blank" rel="noopener noreferrer">Перейдите в Telegram</a>
+                        <button type="button" onClick={() => navigate('/my-profile')} >Получить ответ на почту</button>
+                    </div>
+                </div>
             )}
         </>
     )

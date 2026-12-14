@@ -619,3 +619,37 @@ button {
     background: var(--primary-light);
     color: var(--primary);
 }
+
+/* ================================
+   МОДАЛЬНОЕ ОКНО
+================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #7041c5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
