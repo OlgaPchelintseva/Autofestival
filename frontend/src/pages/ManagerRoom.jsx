@@ -11,6 +11,7 @@ export default function ManagerRoom(){
                     <Link to='/festivals/history'>История фестивалей</Link>
                     <Link to='/festivals/create'>Добавить фестиваль</Link>
                     <Link to='/applications'>Список заявок</Link>
+                    <Link to='/notifications'>Массовая рассылка результатов</Link>
                 </div>
             </div>
         </div>
