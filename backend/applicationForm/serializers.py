@@ -3,6 +3,8 @@ from .models import Application, ApplicationCar
 from cars.models import Car
 from django.utils import timezone
 from django.db import transaction
+from django.contrib.auth.models import User
+from cars.serializers import CarImageSerializer
 
 class ApplicationCarStatusSerializer(serializers.ModelSerializer):
     class Meta:
@@ -17,10 +19,24 @@ class ApplicationCarSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 class ApplicationCarOrganizerSerializer(serializers.ModelSerializer):
+    description = serializers.SerializerMethodField()
+    images = serializers.SerializerMethodField()
+
     class Meta:
         model = ApplicationCar
-        fields = ('id', 'application', 'car', 'status', 'brand', 'model', 'year', 'license_plate')
+        fields = ('id', 'application', 'car', 'status', 'brand', 'model', 'year', 'license_plate', 'description', 'images')
         read_only_fields = fields
+
+    def get_description(self, obj):
+        if obj.car is None:
+            return None
+        return obj.car.description
+
+    def get_images(self, obj):
+        if obj.car is None:
+            return []
+        images = obj.car.images.all()
+        return CarImageSerializer(images, many=True).data
 
 class ApplicationSerializer(serializers.ModelSerializer):
     cars = serializers.PrimaryKeyRelatedField(many=True, queryset=Car.objects.all(), write_only=True, allow_empty=False)
@@ -76,8 +92,16 @@ class ApplicationSerializer(serializers.ModelSerializer):
                 )
         return application
 
+class ApplicationUserInfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('id', 'first_name', 'last_name')
+        read_only_fields = fields
+
+
 class ApplicationOrganizerSerializer(serializers.ModelSerializer):
     cars_info = ApplicationCarOrganizerSerializer(source='cars', many=True, read_only=True)
+    user = ApplicationUserInfoSerializer(read_only=True)
 
     class Meta:
         model = Application

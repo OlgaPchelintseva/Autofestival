@@ -102,4 +102,11 @@ class ApplicationCreateView(generics.CreateAPIView):
             uuid = self.telegram_token.token
             response.data['telegram_link'] = f'https://t.me/{settings.TELEGRAM_BOT_USERNAME}?start={uuid}'
         return response
+
+class ApplicationOrganizerDetailView(generics.RetrieveAPIView):
+    serializer_class = ApplicationOrganizerSerializer
+    permission_classes = (IsAuthenticated, IsOrganizer)
+    lookup_url_kwarg = 'application_pk'
     
+    def get_queryset(self):
+        return Application.objects.all()
