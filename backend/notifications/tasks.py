@@ -16,7 +16,7 @@ def lock_delivery(delivery_id):
 def claim_delivery(delivery_id):
     with transaction.atomic():
         delivery = lock_delivery(delivery_id)
-        if delivery.status == 'sent':
+        if delivery.status in ['sent', 'excluded'] or not delivery.is_included :
             return None
         if delivery.status in ['failed', 'processing'] and delivery.attempts >= 5:
             return None
@@ -40,8 +40,10 @@ def update_delivery(delivery_id, status, error=None):
         delivery.last_error = error
         if status == ResultDelivery.Status.SENT:
             delivery.sent_at = timezone.now()
-            cars = delivery.application.cars.filter(status__in=['approved', 'rejected']).exclude(published_status=F('status'))
-            cars.update(published_status=F('status'))
+            car = delivery.application_car
+            if car.status in ['approved', 'rejected']:
+                car.published_status = car.status
+                car.save(update_fields=['published_status'])
         delivery.processing_started_at = None
         delivery.save()
         return delivery
@@ -49,7 +51,7 @@ def update_delivery(delivery_id, status, error=None):
 def update_publication_status(publication_id):
     with transaction.atomic():
         publication = ResultPublication.objects.select_for_update().get(id=publication_id)
-        all_deliveries = ResultDelivery.objects.filter(publication=publication)
+        all_deliveries = ResultDelivery.objects.filter(publication=publication, is_included=True)
 
         counts = all_deliveries.aggregate(
             total=Count('id'),
@@ -57,7 +59,7 @@ def update_publication_status(publication_id):
             failed_count=Count('id', filter=Q(status='failed'))
         )
 
-        if counts['total'] == counts['sent_count']:
+        if counts['total'] == counts['sent_count'] or counts['total'] == 0:
             publication.status = ResultPublication.Status.COMPLETED
         elif counts['total'] == counts['failed_count']:
             publication.status = ResultPublication.Status.FAILED
@@ -82,7 +84,7 @@ def send_email_notification(delivery):
 def process_publication(publication_id):
     ''' Отправка массовой рассылки '''
     publication = ResultPublication.objects.get(id=publication_id)
-    deliveries = ResultDelivery.objects.filter(Q(publication=publication) & (Q(status='pending') | (Q(status='failed', attempts__lt=5)) | Q(status='processing', attempts__lt=5)))
+    deliveries = ResultDelivery.objects.filter(Q(publication=publication) & Q(is_included=True) & (Q(status='pending') | (Q(status='failed', attempts__lt=5)) | Q(status='processing', attempts__lt=5)))
 
     for delivery in deliveries:
         delivery = claim_delivery(delivery.id)
@@ -135,6 +137,6 @@ def check_stuck_publications():
     timeout = timezone.now() - timedelta(minutes=15)
     publications = ResultPublication.objects.filter(status='processing')
     for publication in publications:
-        deliveries = publication.deliveries.filter(status='processing', processing_started_at__lt=timeout)
+        deliveries = publication.deliveries.filter(status='processing', processing_started_at__lt=timeout, is_included=True)
         if deliveries.exists():
             process_publication.delay(publication.id)
