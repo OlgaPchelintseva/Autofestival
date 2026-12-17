@@ -1,17 +1,18 @@
 from rest_framework.views import APIView
+from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from userProfile.permissions import IsOrganizer
 from django.shortcuts import get_object_or_404
-from .models import ResultPublication, ResultDelivery
+from .models import ResultPublication, ResultDelivery, NotificationTemplate
 from rest_framework.response import Response
 from rest_framework import status
 from django.db.models import Q, F, Count
 from django.db import transaction
 from .tasks import process_publication
 from festivals.models import Festival
-from applicationForm.models import Application, ApplicationCar
+from applicationForm.models import ApplicationCar, Application
 from django.utils import timezone
-from .serializers import ResultPublicationSerializer, ResultDeliverySerializer
+from .serializers import ResultPublicationSerializer, ResultDeliverySerializer, NotificationTemplateSerializer
 
 class RetryPublicationView(APIView):
     permission_classes = (IsAuthenticated, IsOrganizer, )
@@ -68,11 +69,11 @@ class PublicationHistoryView(APIView):
 
     def get(self, request):
         publications = ResultPublication.objects.annotate(
-            total_deliveries=Count('deliveries'),
-            sent_count=Count('deliveries', filter=Q(deliveries__status='sent')),
-            failed_count=Count('deliveries', filter=Q(deliveries__status='failed')),
-            pending_count=Count('deliveries', filter=Q(deliveries__status='pending')),
-            processing_count=Count('deliveries', filter=Q(deliveries__status='processing'))
+            total_deliveries=Count('deliveries', filter=Q(deliveries__is_included=True)),
+            sent_count=Count('deliveries', filter=Q(deliveries__is_included=True, deliveries__status='sent')),
+            failed_count=Count('deliveries', filter=Q(deliveries__is_included=True, deliveries__status='failed')),
+            pending_count=Count('deliveries', filter=Q(deliveries__is_included=True, deliveries__status='pending')),
+            processing_count=Count('deliveries', filter=Q(deliveries__is_included=True, deliveries__status='processing'))
         )
         serializer = ResultPublicationSerializer(publications.order_by('-created_at'), many=True)
         return Response(serializer.data)
@@ -119,7 +120,7 @@ class StartPublicationView(APIView):
         with transaction.atomic():
             publication = get_object_or_404(ResultPublication.objects.select_for_update(), id=publication_id)
             if publication.status != ResultPublication.Status.DRAFT:
-                            return Response({'detail': 'Повторно запускать начатую рассылку нельзя.'}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({'detail': 'Повторно запускать начатую рассылку нельзя.'}, status=status.HTTP_400_BAD_REQUEST)
 
             deliveries = ResultDelivery.objects.filter(publication=publication, is_included=True).exists()
 
@@ -136,3 +137,79 @@ class StartPublicationView(APIView):
 
                 transaction.on_commit(lambda: process_publication.delay(publication.id))
                 return Response({'detail': 'Рассылка уведомлений запущена!'}, status=status.HTTP_202_ACCEPTED)
+
+class TemplateListCreateView(generics.ListCreateAPIView):
+    serializer_class = NotificationTemplateSerializer
+    permission_classes = (IsAuthenticated, IsOrganizer, )
+
+    def perform_create(self, serializer):
+        type_template = NotificationTemplate.TypeTemplate.INFO
+        serializer.save(type_template=type_template)
+
+class TemplateDetailView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = NotificationTemplateSerializer
+    permission_classes = (IsAuthenticated, IsOrganizer, )
+    queryset = NotificationTemplate.objects.all()
+
+    def destroy(self, request, *args, **kwargs):
+        template = self.get_object()
+        if template.type_template != NotificationTemplate.TypeTemplate.INFO:
+            return Response ({'detail': 'Невозможно удалить обязательный шаблон'}, status=status.HTTP_403_FORBIDDEN)
+
+        if ResultPublication.objects.filter(Q(template=template) & ~Q(status=ResultPublication.Status.COMPLETED)).exists():
+            return Response ({'detail': 'Невозможно удалить шаблон, используемый в незавершенной рассылке'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        return super().destroy(request, *args, **kwargs)
+
+class CreateInformationPublicationView(APIView):
+    permission_classes = (IsAuthenticated, IsOrganizer, )
+
+    def post(self, request):
+        festival_id = request.data.get('festival_id')
+        template_id = request.data.get('template_id')
+        application_ids = request.data.get('application_ids')
+
+        if not festival_id or not template_id or not application_ids:
+            return Response({'detail': 'Отсутствуют значения переменных'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if not isinstance(application_ids, list):
+            return Response({'detail': 'application_ids должен быть списком.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        festival = get_object_or_404(Festival, id=festival_id)
+        template = get_object_or_404(NotificationTemplate, id=template_id)
+        if template.type_template != NotificationTemplate.TypeTemplate.INFO:
+            return Response({'detail': 'Шаблон может использоваться только для информационной рассылки'}, status=status.HTTP_400_BAD_REQUEST)
+
+        for application_id in application_ids:
+            if type(application_id) is not int or application_id <= 0:
+                return Response({'detail': 'ID заявки должен быть корректным'}, status=status.HTTP_400_BAD_REQUEST)
+
+        applications = Application.objects.filter(id__in=application_ids)
+
+        if len(application_ids) != len(set(application_ids)):
+            return Response({'detail': 'Список содержит повторяющиеся ID заявок'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+        if applications.count() != len(application_ids):
+            return Response({'detail': 'Некорректный список заявок'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        for application in applications:
+            if application.festival != festival:
+                return Response({'detail': 'Заявка не относится к текущему фестивалю'}, status=status.HTTP_400_BAD_REQUEST)
+
+        with transaction.atomic():
+            publication = ResultPublication.objects.create(
+                user=request.user,
+                festival=festival,
+                template=template,
+                type_publication=ResultPublication.TypePublication.INFORMATION,
+                status=ResultPublication.Status.DRAFT
+            )
+
+            for application in applications:
+                ResultDelivery.objects.create(
+                    publication=publication,
+                    application=application,
+                    channel=application.notify_channel
+                )
+        return Response({'detail': 'Черновик информационной рассылки успешно сформирован.', 'publication_id': publication.id}, status=status.HTTP_201_CREATED)

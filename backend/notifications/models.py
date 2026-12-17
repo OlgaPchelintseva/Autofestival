@@ -46,7 +46,7 @@ class ResultPublication(models.Model):
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT, verbose_name='Статус рассылки')
     festival = models.ForeignKey('festivals.Festival', on_delete=models.PROTECT, null=True, blank=True, related_name='results', verbose_name='Мероприятие')
     type_publication = models.CharField(max_length=11, choices=TypePublication.choices, default=TypePublication.RESULTS, verbose_name='Тип рассылки')
-    template = models.ForeignKey(NotificationTemplate, on_delete=models.SET_NULL, null=True, blank=True, verbose_name='Шаблон рассылки')
+    template = models.ForeignKey(NotificationTemplate, on_delete=models.SET_NULL, null=True, blank=True, related_name='results', verbose_name='Шаблон рассылки')
 
     class Meta:
         verbose_name = 'Массовая рассылка'

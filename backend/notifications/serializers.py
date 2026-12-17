@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import ResultPublication, ResultDelivery
+from .models import ResultPublication, ResultDelivery, NotificationTemplate
 
 class ResultPublicationSerializer(serializers.ModelSerializer):
     total_deliveries = serializers.IntegerField(read_only=True)
@@ -10,12 +10,19 @@ class ResultPublicationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ResultPublication
-        fields = ('id', 'created_at', 'user', 'status', 'total_deliveries', 'sent_count', 'failed_count', 'pending_count', 'processing_count')
+        fields = ('id', 'created_at', 'user', 'status', 'type_publication', 'total_deliveries', 'sent_count', 'failed_count', 'pending_count', 'processing_count')
         read_only_fields = fields
 
 class ResultDeliverySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ResultDelivery
-        fields = ('id', 'publication', 'application', 'channel', 'status', 'attempts', 'last_error', 'sent_at', 'processing_started_at')
+        fields = ('id', 'publication', 'application', 'channel', 'status', 'attempts', 'last_error', 'sent_at', 'processing_started_at', 'is_included')
         read_only_fields = fields
+
+class NotificationTemplateSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = NotificationTemplate
+        fields = ('id', 'name', 'subject_line', 'text', 'image', 'created_at', 'type_template')
+        read_only_fields = ('id', 'created_at', 'type_template')
