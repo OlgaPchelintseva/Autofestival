@@ -7,7 +7,7 @@ class FestivalSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Festival
-        fields = ('id', 'name', 'location', 'event_date', 'registration_start', 'registration_end', 'ticket_price', 'description', 'is_published', 'is_currently_active')
+        fields = ('id', 'name', 'location', 'event_date', 'registration_start', 'registration_end', 'ticket_price', 'description', 'poster', 'is_published', 'is_currently_active')
         read_only_fields = ('id', )
 
     def get_is_currently_active(self, obj):

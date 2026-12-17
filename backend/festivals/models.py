@@ -10,6 +10,7 @@ class Festival(models.Model):
     registration_end = models.DateField(verbose_name='Дата окончания регистрации')
     ticket_price = models.PositiveIntegerField(verbose_name='Стоимость билета')
     description = models.TextField(max_length=400, verbose_name='Описание мероприятия')
+    poster = models.ImageField(upload_to='festivals/posters/%y/%m/', null=True, blank=True, verbose_name='Афиша фестиваля')
     is_published = models.BooleanField(default=False, verbose_name='Опубликован')
 
     def is_currently_active(self):

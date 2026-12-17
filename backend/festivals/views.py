@@ -2,6 +2,7 @@ from rest_framework import generics
 from .serializers import FestivalSerializer
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from userProfile.permissions import IsOrganizer
 from .models import Festival
 from django.utils import timezone
@@ -31,6 +32,7 @@ class FestivalListView(generics.ListAPIView):
 class FestivalCreateView(generics.CreateAPIView):
     serializer_class = FestivalSerializer
     permission_classes = (IsAuthenticated, IsOrganizer, )
+    parser_classes = (MultiPartParser, FormParser, JSONParser)
 
     def perform_create(self, serializer):
         with transaction.atomic():
@@ -43,6 +45,7 @@ class FestivalCreateView(generics.CreateAPIView):
 class FestivalUpdateView(generics.RetrieveUpdateAPIView):
     serializer_class = FestivalSerializer
     permission_classes = (IsAuthenticated, IsOrganizer, )
+    parser_classes = (MultiPartParser, FormParser, JSONParser)
 
     def get_queryset(self):
         return Festival.objects.all()
