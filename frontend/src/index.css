@@ -83,6 +83,13 @@ header {
         inset 0 -0.0625rem 0.0625rem var(--glass-reflection);
 }
 
+.header-logo{
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 3rem;
+}
+
 .img-logo {
     width: 11rem;
 }
@@ -90,10 +97,11 @@ header {
 .header-nav {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 2rem;
 }
 
 .header-nav a {
+    display: inline-block;
     text-decoration: none;
     color: var(--text-primary);
     font-weight: 500;
@@ -127,6 +135,64 @@ header {
     filter: brightness(1.15);
     box-shadow: 0 0 0.3rem var(--glow);
 }
+
+.header-nav-main{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.header-user{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-left: 2rem;
+}
+
+.header-user::before{left: 0;}
+
+.header-username{
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.header-logout{
+    border: 0.08rem solid var(--border);
+    border-radius: 3rem;
+    padding: 0.7rem 1.5rem;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: inherit;
+}
+
+.header-logout:hover{
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0.8rem var(--glow);
+}
+
+.header-logo::after,
+.header-user::before{
+    content: '';
+    position: absolute;
+    width: 0.08rem;
+    height: 3rem;
+    background: var(--border);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.header-logo::after{right: 0;}
+
+
+
+/* ТЕМА */
 
 .theme-toggle {
     display: flex;
@@ -290,7 +356,7 @@ footer a:hover{
     transition: 0.3s ease;
     cursor: pointer;
     color: #fff;
-    font-weight: 600;;
+    font-weight: 600;
     font-size: 1.2rem;
 }
 

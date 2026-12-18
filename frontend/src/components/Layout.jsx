@@ -66,26 +66,34 @@ export default function Layout() {
                     
                 </Link>
                     <nav className='header-nav'>
-                        {isRegistrationOpen && (
-                            <NavLink to={user ? '/application/create' : '/login'} className="header-send">
-                                Отправить заявку
-                            </NavLink>    
-                        )}
-                        {!user && (<>
-                                        <NavLink to='/login'>Войти</NavLink>
-                                        <NavLink to='/register'>Зарегистрироваться</NavLink>
-                                  </>)}
+                        <div className='header-nav-main'>
+                            {isRegistrationOpen && (
+                                <NavLink to={user ? '/application/create' : '/login'} className="header-send">
+                                    Отправить заявку
+                                </NavLink>    
+                            )}
+                            {!user && (
+                                <>
+                                    <NavLink to='/login'>Войти</NavLink>
+                                    <NavLink to='/register'>Зарегистрироваться</NavLink>
+                                </>
+                            )}
+                            {user && (
+                                <>
+                                    <NavLink to="/cars">Мой гараж</NavLink>
+                                    <NavLink to="/my-profile">Личный кабинет</NavLink>
+                                    
+                                    {user.is_organizer && (
+                                        <NavLink to="/manager-room">Кабинет организатора</NavLink>
+                                    )}
+                                </>
+                            )}
+                        </div>
                         {user && (
-                            <>
-                                <NavLink to="/cars">Мой гараж</NavLink>
-                                <NavLink to="/my-profile">Личный кабинет</NavLink>
-                                
-                                {user.is_organizer && (
-                                    <NavLink to="/manager-room">Кабинет организатора</NavLink>
-                                )}
+                            <div className='header-user'>
                                 <span className='header-username'>{user.username}</span>
-                                <button className='btn' onClick={handleLogout}>Выйти</button>
-                            </>
+                                <button className='header-logout' onClick={handleLogout}>Выйти</button>
+                            </div>
                         )}
                         <button className='theme-toggle' onClick={toggleTheme}>{theme === 'light' ? <IoSunnyOutline /> : <IoMoonOutline />}</button>
                     </nav>
