@@ -3,25 +3,31 @@
 :root {
     --bg-page: #f5f5f5;
     --text-primary: #171717;
+    --text-secondary: #777777;
     --accent: #853fe8;
-    --header-glass: rgba(255, 255, 255, 0.75);
-    --header-glow: rgba(133, 63, 232, 0.15);
-    --header-border: rgba(255, 255, 255, 0.7);
+    --glass: rgba(255, 255, 255, 0.75);
+    --glow: rgba(133, 63, 232, 0.15);
+    --border: rgba(255, 255, 255, 0.7);
     --glass-highlight: rgba(255, 255, 255, 0.8);
     --glass-reflection: rgba(255, 255, 255, 0.35);
     --page-background: url('/images/fon-sun.png');
+    --shadow:rgb(255, 255, 255);
+    --line: rgba(155, 67, 255, 0.253);
 }
 
 [data-theme="dark"] {
     --bg-page: #101010;
     --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
     --accent: #ba79ff;
-    --header-glass: rgba(23, 23, 29, 0.75);
-    --header-glow: rgba(133, 63, 232, 0.25);
-    --header-border: rgba(255, 255, 255, 0.18);
+    --glass: rgba(23, 23, 29, 0.75);
+    --glow: rgba(133, 63, 232, 0.25);
+    --border: rgba(255, 255, 255, 0.18);
     --glass-highlight: rgba(255, 255, 255, 0.25);
     --glass-reflection: rgba(255, 255, 255, 0.08);
     --page-background: url('/images/fon-moon.png');
+    --shadow:rgba(0, 0, 0, 0.286);
+    --line: rgba(255, 255, 255, 0.18);
 }
 
 * {
@@ -38,13 +44,18 @@ main{
     flex: 1;
 }
 
+h2{
+    font-size: 2.5rem;
+    color: var(--text-primary);
+}
+
+/* HEADER */
+
 .app {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
-
-/* HEADER */
 
 header {
     display: flex;
@@ -52,7 +63,7 @@ header {
     justify-content: space-between;
     padding: 0.5rem 3rem;
     margin: 1.5rem 2rem;
-    border: 0.1rem solid var(--header-border);
+    border: 0.1rem solid var(--border);
     border-radius: 5rem;
     font-size: 1.1rem;
     background:
@@ -63,9 +74,9 @@ header {
             var(--glass-reflection) 50%,
             transparent 75%
         ),
-        var(--header-glass);
-    backdrop-filter: blur(1rem);
-    -webkit-backdrop-filter: blur(1rem);
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
     box-shadow:
         0 0.5rem 2rem rgba(0, 0, 0, 0.08),
         inset 0 0.0625rem 0.0625rem var(--glass-highlight),
@@ -100,7 +111,7 @@ header {
     border-bottom: 0.1rem solid var(--accent);
     color: var(--accent);
     border-radius: 3rem;
-    box-shadow: 0 0.5rem 2rem var(--header-glow);
+    box-shadow: 0 0.5rem 2rem var(--glow);
     transform: translateY(3%);
     transition: border-radius ease-out 0.3s 
 }
@@ -114,7 +125,7 @@ header {
 
 .header-send:hover {
     filter: brightness(1.15);
-    box-shadow: 0 0 0.3rem var(--header-glow);
+    box-shadow: 0 0 0.3rem var(--glow);
 }
 
 .theme-toggle {
@@ -143,11 +154,11 @@ footer{
     gap: 2rem;
     margin: 2rem;
     padding: 2rem 3rem;
-    border:  0.1rem solid var(--header-border);
+    border:  0.1rem solid var(--border);
     border-radius: 5rem;
-    background: var(--header-glass);
-    backdrop-filter: blur(1rem);
-    -webkit-backdrop-filter: blur(1rem);
+    background: var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
     box-shadow: 0 0 0.5rem 2rem rgba(0, 0, 0, 0.08);
 }
 
@@ -192,7 +203,7 @@ footer a:hover{
 .footer-bottom{
     width: 100%;
     padding-top: 1rem;
-    border-top: 0.06rem solid var(--header-border);
+    border-top: 0.06rem solid var(--border);
 }
 
 .footer-bottom p{
@@ -201,4 +212,116 @@ footer a:hover{
     font-size: 0.8rem;
     opacity: 0.7;
     text-align: center;
+}
+
+/* РЕГИСТРАЦИЯ И АВТОРИЗАЦИЯ */
+.auth-page{
+    display: flex;
+    justify-content: center;
+    text-align: center;    
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-card{
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    padding: 1rem 3rem;
+    width: 100%;
+    max-width: 35rem;
+    background:
+        linear-gradient(
+            120deg,
+            var(--glass-highlight) 0%,
+            transparent 25%,
+            var(--glass-reflection) 50%,
+            transparent 75%
+        ),
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    box-shadow: inset 0 0 3rem var(--shadow), 
+                      0 0 1rem color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.auth-subtitle{
+    color: var(--text-secondary);
+}
+
+.auth-form{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.auth-form label{
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    padding-bottom: 0.6rem;
+}
+
+.auth-form input{
+    border: 0.1rem solid var(--line);
+    border-radius: 3rem;
+    height: 3rem;
+    padding: 0 1rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.auth-form input:focus{
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0.5rem var(--glow);
+}
+
+.auth-form button{
+    margin: 1.5rem auto;
+    padding: 1rem 0;
+    width: 100%;
+    border: 0.1rem solid var(--border);
+    border-radius: 3rem;
+    background: linear-gradient(135deg, #5d2aa4, #9746e2, #5d2aa4);
+    transition: 0.3s ease;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;;
+    font-size: 1.2rem;
+}
+
+.auth-form button:hover{
+    filter: brightness(1.15);
+    box-shadow: 0 0 0.3rem var(--glow);
+    transform: scale(1.01);
+}
+
+.auth-form a{
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.auth-form a:hover{
+    transform: scale(1.05);
+}
+
+.auth-form > div:last-child .auth-subtitle{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.auth-form > div:last-child .auth-subtitle::before,
+.auth-form > div:last-child .auth-subtitle::after{
+    content: "";
+    flex: 1;
+    height: 0.06rem;
+    background: var(--line);
 }

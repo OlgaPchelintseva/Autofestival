@@ -3,7 +3,7 @@ import { AuthProvider } from "./context/AuthContext";
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import OrganizerRoute from "./components/OrganizerRoute";
-import Login from './pages/Auth';
+import Login from './pages/Login';
 import MyProfile from "./pages/MyProfile";
 import Cars from "./pages/Cars";
 import Home from "./pages/Home";
@@ -17,6 +17,7 @@ import CarDetail from "./pages/CarDetail";
 import ApplicationCreate from "./pages/ApplicationCreate";
 import Notifications from "./pages/Notifications";
 import NotificationDetail from "./pages/NotificationDetail";
+import Register from "./pages/Register";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
 
           <Route element={<Layout />}>
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
             <Route index element={<Home />} />
 
             <Route element={<ProtectedRoute />}>

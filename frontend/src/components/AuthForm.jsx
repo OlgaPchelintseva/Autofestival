@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-export default function Login() {
-    const [mode, setMode] = useState('login');
+export default function AuthForm({mode}) {
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -70,57 +69,70 @@ export default function Login() {
     return (
         <div className="auth-page">
             <div className="auth-card">
-                <h1 className="auth-logo">MIDDAY</h1>
-                <div className="auth-tabs">
-                    <button onClick={() => setMode('login')}>Вход</button>
-                    <button onClick={() => setMode('register')}>Регистрация</button>
-                </div>
-                <form className="app-form" onSubmit={handleSubmit}>
+                <h2>
+                    {mode === 'login' ? 'Вход' : 'Создать аккаунт'}
+                </h2>
+                <p className="auth-subtitle">
+                    {mode === 'login' ? 'С возвращением в MIDDAY' : 'Присоединяйся к MIDDAY'}
+                </p>
+                <form className="auth-form" onSubmit={handleSubmit}>
                     <label>
                         Логин
-                        <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3} />
+                        <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3} placeholder="Введите логин" />
                     </label>
                     {mode === 'register' && (
                         <>
                             <label>
                                 Email
-                                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required={mode === 'register'} />
+                                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required={mode === 'register'} placeholder="Введите email"/>
                             </label>
                             <label>
                                 Имя
-                                <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} required={mode === 'register'} />
+                                <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} required={mode === 'register'} placeholder='Введите имя' />
                             </label>
                             <label>
                                 Фамилия
-                                <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} required={mode === 'register'} />
+                                <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} required={mode === 'register'} placeholder='Введите фамилию' />
                             </label>
                             <label>
                                 Номер телефона
-                                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required={mode === 'register'} />
+                                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required={mode === 'register'}  placeholder='Введите номер телефона'/>
                             </label>
                             <label>
                                 Город
-                                <input type="text" value={city} onChange={(e) => setCity(e.target.value)} />
+                                <input type="text" value={city} onChange={(e) => setCity(e.target.value)}  placeholder='Введите город' />
                             </label>
                         </>
                     )}
 
                     <label>
                         Пароль
-                        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+                        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} placeholder="Введите пароль"/>
                     </label>
                     {mode === 'register' && (
                         <label>
                             Повторный пароль
-                            <input type="password" value={password2} onChange={(e) => setPassword2(e.target.value)} required={mode === 'register'} minLength={6}/>
+                            <input type="password" value={password2} onChange={(e) => setPassword2(e.target.value)} required={mode === 'register'} minLength={6} placeholder="Повторите пароль"/>
                         </label>
                     )}
                     
                     {error && <div className="message-error">{error}</div>}
 
-                    <button className="btn" type="submit" disabled={loading}>
+                    <button type="submit" disabled={loading}>
                         {loading ? '...' : mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
                     </button>
+
+                    {mode === 'login' ? (
+                        <div>
+                            <p className="auth-subtitle">Нет аккаунта?</p>
+                            <Link to='/register'>Зарегистрироваться</Link>
+                        </div>
+                    ) : (
+                        <div>
+                            <p className="auth-subtitle">Уже есть аккаунт?</p>
+                            <Link to='/login'>Войти</Link>
+                        </div>
+                    )}
                 </form>
             </div>
         </div>
