@@ -281,6 +281,7 @@ footer a:hover{
 }
 
 /* РЕГИСТРАЦИЯ И АВТОРИЗАЦИЯ */
+
 .auth-page{
     display: flex;
     justify-content: center;
@@ -390,4 +391,282 @@ footer a:hover{
     flex: 1;
     height: 0.06rem;
     background: var(--line);
+}
+
+/* СОЗДАНИЕ И РЕДАКТИРОВАНИЕ ФЕСТИВАЛЯ */
+
+.festival-card{
+    width: 90%;
+    max-width: 90rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background: 
+        linear-gradient(
+            120deg,
+            var(--glass-highlight) 0%,
+            transparent 25%,
+            var(--glass-reflection) 50%,
+            transparent 75%
+        ),
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    box-shadow: 
+        inset 0 0 3rem var(--shadow),
+        0 0 1rem color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.festival-card .page-title{
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+.festival-form{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.festival-layout{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+/* ПОЛЯ ФОРМЫ ФЕСТИВАЛЯ */
+
+.festival-fields{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    align-content: start;
+}
+
+.festival-fields label{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.festival-description{
+    grid-column: 1 / -1;
+}
+
+.festival-fields input:not([type="checkbox"]),
+.festival-fields textarea {
+    width: 100%;
+    border: 0.1rem solid var(--line);
+    border-radius: 3rem;
+    padding: 0 1rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: 0.3s ease;
+}
+
+.festival-fields input:not([type="checkbox"]){
+    height: 3rem;
+}
+
+.festival-fields textarea{
+    min-height: 5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 1rem;
+    resize: vertical;
+}
+
+.festival-fields input:focus,
+.festival-fields textarea:focus{
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0.5rem var(--glow);
+}
+
+/* АФИША ФЕСТИВАЛЯ */
+
+.festival-poster{
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-left: 2rem;
+    border-left: 0.08rem solid var(--line);
+}
+
+.festival-poster h3{
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.poster-preview{
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border: 0.1rem solid var(--glass);
+    border-radius: 1rem;
+    background: var(--glass);
+    box-shadow: 0 0.5rem 1.5rem var(--glow);
+}
+
+.poster-preview img{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.poster-placeholder{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.poster-upload{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.6rem 1rem;
+    border: 0.1rem solid var(--line);
+    border-radius: 3rem;
+    color: var(--text-primary);
+    background: var(--glass);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.poster-upload span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.poster-upload input{
+    position: absolute;
+    width: 0.1rem;
+    height: 0.1rem;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.poster-upload:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow:  0 0 0.5rem var(--glow);
+}
+
+.cloud-upload{
+    font-size: 1.5rem;
+}
+
+.festival-input-icon{
+    position: relative;
+    width: 100%;
+}
+
+.festival-input-icon svg{
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--accent);
+    pointer-events: none;
+}
+
+.festival-input-icon input{
+    padding-left: 3rem !important;
+}
+
+.festival-fields input[type='number']{
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.festival-fields input[type="number"]::-webkit-inner-spin-button,
+.festival-fields input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.festival-fields input[type="date"] {
+    color: var(--text-secondary);
+    color-scheme: light;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .festival-fields input[type="date"] {
+    color-scheme: dark;
+}
+
+.festival-fields input[type="date"]::-webkit-datetime-edit {
+    color: var(--text-secondary);
+}
+
+.festival-fields input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+}
+
+/* ПУБЛИКАЦИЯ ФЕСТИВАЛЯ */
+
+.checkbox-label{
+    grid-column: 1 / -1;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.6rem !important;
+    width: fit-content;
+    cursor: pointer;
+}
+
+.checkbox-label input[type='checkbox']{
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* КНОПКА СОХРАНЕНИЯ ФЕСТИВАЛЯ */
+
+.festival-submit{
+    align-self: center;
+    width: 40%;
+    min-height: 3rem;
+    margin-top: 0.5rem;
+    border: none;
+    border-radius: 3rem;
+    background: linear-gradient(135deg, #5d2aa4, #9746e2, #5d2aa4);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.festival-submit:hover{
+    filter: brightness(1.15);
+    box-shadow: 0 0 1rem var(--glow);
+}
+
+.festival-submit:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
 }
