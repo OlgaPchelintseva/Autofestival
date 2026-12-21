@@ -670,3 +670,115 @@ footer a:hover{
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* ОПУБЛИКОВАННАЯ АФИША ФЕСТИВАЛЯ */
+
+.festival-banner{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1620/ 500;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.festival-info{
+    position: absolute;
+    left: 52.5%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    width: 41%;
+    text-align: center;
+    color: #fff;
+    line-height: 1.5;
+}
+
+.festival-meta{
+    display: grid;
+    grid-template-columns: 0.75fr 1.5fr 0.75fr;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.festival-meta-item{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0 0.75rem;
+}
+
+.festival-meta-item:not(:last-child){
+    border-right: 0.1rem solid var(--line);
+}
+
+.festival-meta p,
+.festival-date {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.festival-info > p {
+    margin: 1.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.festival-icon{
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+.festival-registration-btn{
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.festival-registration{
+    color: rgb(206, 0, 0);
+    font-weight: 700;
+}
+
+.festival-application{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    margin-top: 0.5rem;
+    border: none;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #853fe8, #a45cf5);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease
+}
+
+.festival-application:hover{
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.3rem 1rem rgba(133, 63, 232, 0.4);
+}
+
+.festival-edit{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    border: 0.1rem solid rgba(255, 255, 255, 0.6);
+    border-radius: 2rem;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.festival-edit:hover{
+    background: rgba(133, 63, 232, 0.2);
+    border-color: var(--accent);
+}

@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../api/client";
 import formatDate from "../utils/formatDate";
+import { MdOutlineLocationOn, MdCalendarMonth } from "react-icons/md";
+import { BiRuble } from "react-icons/bi";
 
 export default function CurrentFestival(){
     const [festival, setFestival] = useState(null);
@@ -26,25 +28,40 @@ export default function CurrentFestival(){
     return(
         <div className="page-container">
             {error ? <div className="message-error">{error}</div> : festival && (
-                <div className="festival-card">
-                    <h2 className="page-title">{festival.name}</h2>
-                    <h3 className="festival-date">{formatDate(festival.event_date)}</h3>
+                <div className="festival-banner" style={{backgroundImage: `url(${festival.poster})`}}>
+                    <div className="festival-info">
 
-                    {isRegistrationOpen && (
-                        <div className="registration-block">
-                            <p>Регистрация открыта до {formatDate(festival.registration_end)}</p>
-                            {user ? (
-                                <Link to='/application/create' className="btn">Подать заявку на участие</Link>
-                            ) : (
-                                <Link to='/login' className="btn">Подать заявку на участие</Link>
-                            )}
+                        <div className="festival-meta">
+                            <div className="festival-meta-item">
+                                <MdCalendarMonth className="festival-icon" />
+                                <h3 className="festival-date">{formatDate(festival.event_date)}</h3>
+                            </div>
+                            <div className="festival-meta-item">
+                                <MdOutlineLocationOn className="festival-icon"/>
+                                <p>{festival.location}</p>
+                            </div>
+                            <div className="festival-meta-item">
+                                <BiRuble className="festival-icon" />
+                                <p>Вход <br/> {festival.ticket_price}руб.</p>
+                            </div>
                         </div>
-                    )}
-                    <p><strong>Место проведения: </strong>{festival.location}</p>
-                    <p>{festival.description}</p>
-                    <p><strong>Цена билета: </strong>{festival.ticket_price} руб.</p>
+                        
+                        <p>{festival.description}</p>
 
-                    {user && user.is_organizer && (<Link className="btn btn-secondary" to={`/festivals/edit/${festival.id}`}>Редактировать</Link>)}
+                        {isRegistrationOpen && (
+                            <div className="festival-registration">
+                                <p>Регистрация открыта до {formatDate(festival.registration_end)}</p>
+                                <div className="festival-registration-btn">
+                                    {user ? (
+                                        <Link to='/application/create' className="festival-application">Подать заявку на участие</Link>
+                                    ) : (
+                                        <Link to='/login'className="festival-application">Подать заявку на участие</Link>
+                                    )}
+                                    {user && user.is_organizer && (<Link className="festival-edit" to={`/festivals/edit/${festival.id}`}>Редактировать</Link>)}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
 
             )}
