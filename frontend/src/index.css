@@ -782,3 +782,77 @@ footer a:hover{
     background: rgba(133, 63, 232, 0.2);
     border-color: var(--accent);
 }
+
+/* КАБИНЕТ ОРГАНИЗАТОРА */
+
+.manager-container{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem 3rem;
+}
+
+.manager-container > p{
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin: 0.5rem 0 2rem;
+}
+
+.manager-links{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.manager-links a{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    min-width: 0;
+    background: var(--glass);
+    border: 0.1rem solid var(--line);
+    border-radius: 2rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.manager-links a > div{
+    flex: 1;
+    min-width: 0;
+}
+
+.manager-icon{
+    box-sizing: content-box;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.8rem;
+    flex-shrink: 0;
+    color: var(--accent);
+    background: var(--glow);
+    border-radius: 1rem;
+}
+
+.manager-arrow{
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0.6rem;
+    box-sizing: content-box;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+.manager-links a:hover .manager-arrow{
+    transform: scale(1.3);
+    color: var(--accent);
+    box-shadow: 0 0 0.2rem ;
+}
+
+.manager-links a:hover{
+    transform: translateY(-0.3rem);
+    border-color: var(--accent);
+}
