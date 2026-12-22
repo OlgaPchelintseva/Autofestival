@@ -7,10 +7,15 @@ class ResultPublicationSerializer(serializers.ModelSerializer):
     failed_count = serializers.IntegerField(read_only=True)
     pending_count = serializers.IntegerField(read_only=True)
     processing_count = serializers.IntegerField(read_only=True)
+    festival_name = serializers.CharField(source='festival.name', read_only=True)
+    user_name = serializers.SerializerMethodField()
+
+    def get_user_name(self, obj):
+        return obj.user.get_full_name() or obj.user.username
 
     class Meta:
         model = ResultPublication
-        fields = ('id', 'created_at', 'user', 'status', 'type_publication', 'total_deliveries', 'sent_count', 'failed_count', 'pending_count', 'processing_count')
+        fields = ('id', 'created_at', 'festival', 'festival_name', 'user', 'user_name', 'status', 'type_publication', 'total_deliveries', 'sent_count', 'failed_count', 'pending_count', 'processing_count')
         read_only_fields = fields
 
 class ResultDeliverySerializer(serializers.ModelSerializer):

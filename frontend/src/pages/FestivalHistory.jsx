@@ -14,10 +14,10 @@ export default function FestivalHistory(){
     }, [])
 
     return (
-        <div className="page-container">
+        <div className="history-container">
             {error ? <div className="message-error">{error}</div> : (
-                <div className="content-card">
-                    <h2 className="page-title">История проведения мероприятий</h2>
+                <div className="history-card">
+                    <h2>История проведения мероприятий</h2>
                     <div className="table-wrapper">
                         <table className="data-table">
                             <thead>

@@ -68,7 +68,7 @@ class PublicationHistoryView(APIView):
     
 
     def get(self, request):
-        publications = ResultPublication.objects.annotate(
+        publications = ResultPublication.objects.select_related('festival', 'user').annotate(
             total_deliveries=Count('deliveries', filter=Q(deliveries__is_included=True)),
             sent_count=Count('deliveries', filter=Q(deliveries__is_included=True, deliveries__status='sent')),
             failed_count=Count('deliveries', filter=Q(deliveries__is_included=True, deliveries__status='failed')),
@@ -141,6 +141,7 @@ class StartPublicationView(APIView):
 class TemplateListCreateView(generics.ListCreateAPIView):
     serializer_class = NotificationTemplateSerializer
     permission_classes = (IsAuthenticated, IsOrganizer, )
+    queryset = NotificationTemplate.objects.all()
 
     def perform_create(self, serializer):
         type_template = NotificationTemplate.TypeTemplate.INFO
@@ -165,37 +166,47 @@ class CreateInformationPublicationView(APIView):
     permission_classes = (IsAuthenticated, IsOrganizer, )
 
     def post(self, request):
-        festival_id = request.data.get('festival_id')
         template_id = request.data.get('template_id')
-        application_ids = request.data.get('application_ids')
+        # festival_id = request.data.get('festival_id')
+        # application_ids = request.data.get('application_ids')
 
-        if not festival_id or not template_id or not application_ids:
-            return Response({'detail': 'Отсутствуют значения переменных'}, status=status.HTTP_400_BAD_REQUEST)
+        # if not festival_id or not template_id or not application_ids:
+        #     return Response({'detail': 'Отсутствуют значения переменных'}, status=status.HTTP_400_BAD_REQUEST)
 
-        if not isinstance(application_ids, list):
-            return Response({'detail': 'application_ids должен быть списком.'}, status=status.HTTP_400_BAD_REQUEST)
+        # if not isinstance(application_ids, list):
+        #     return Response({'detail': 'application_ids должен быть списком.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        festival = get_object_or_404(Festival, id=festival_id)
+        # festival = get_object_or_404(Festival, id=festival_id)
+
+        if not template_id:
+            return Response({'detail': 'Необходимо выбрать шаблон уведомления.'}, status=status.HTTP_400_BAD_REQUEST)
         template = get_object_or_404(NotificationTemplate, id=template_id)
         if template.type_template != NotificationTemplate.TypeTemplate.INFO:
             return Response({'detail': 'Шаблон может использоваться только для информационной рассылки'}, status=status.HTTP_400_BAD_REQUEST)
 
-        for application_id in application_ids:
-            if type(application_id) is not int or application_id <= 0:
-                return Response({'detail': 'ID заявки должен быть корректным'}, status=status.HTTP_400_BAD_REQUEST)
+        # for application_id in application_ids:
+        #     if type(application_id) is not int or application_id <= 0:
+        #         return Response({'detail': 'ID заявки должен быть корректным'}, status=status.HTTP_400_BAD_REQUEST)
 
-        applications = Application.objects.filter(id__in=application_ids)
+        # applications = Application.objects.filter(id__in=application_ids)
 
-        if len(application_ids) != len(set(application_ids)):
-            return Response({'detail': 'Список содержит повторяющиеся ID заявок'}, status=status.HTTP_400_BAD_REQUEST)
+        # if len(application_ids) != len(set(application_ids)):
+        #     return Response({'detail': 'Список содержит повторяющиеся ID заявок'}, status=status.HTTP_400_BAD_REQUEST)
 
 
-        if applications.count() != len(application_ids):
-            return Response({'detail': 'Некорректный список заявок'}, status=status.HTTP_400_BAD_REQUEST)
+        # if applications.count() != len(application_ids):
+        #     return Response({'detail': 'Некорректный список заявок'}, status=status.HTTP_400_BAD_REQUEST)
         
-        for application in applications:
-            if application.festival != festival:
-                return Response({'detail': 'Заявка не относится к текущему фестивалю'}, status=status.HTTP_400_BAD_REQUEST)
+        # for application in applications:
+        #     if application.festival != festival:
+        #         return Response({'detail': 'Заявка не относится к текущему фестивалю'}, status=status.HTTP_400_BAD_REQUEST)
+
+        festival = Festival.objects.filter(is_published=True, event_date__gte=timezone.localdate()).first()
+        if festival is None:
+            return Response({'detail': 'Нет актуального опубликованного фестиваля.'}, status=status.HTTP_404_NOT_FOUND)
+        applications = Application.objects.filter(festival=festival)
+        if not applications.exists():
+            return Response({'detail': 'Нет заявок для информационной рассылки.'}, status=status.HTTP_400_BAD_REQUEST)
 
         with transaction.atomic():
             publication = ResultPublication.objects.create(
