@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import {FiPlus, FiUsers, FiMail, FiArrowRight} from "react-icons/fi";
+import {FiPlus, FiUsers, FiMail, FiArrowRight, FiFileText} from "react-icons/fi";
 import { MdCalendarMonth } from "react-icons/md";
 
 export default function ManagerRoom(){
@@ -38,6 +38,14 @@ export default function ManagerRoom(){
                     <div>
                         <h3>Массовая рассылка результатов</h3>
                         <p>Отправка результатов участникам</p>
+                    </div>
+                    <FiArrowRight className="manager-arrow" />
+                </Link>
+                <Link to='/notifications/templates'>
+                    <FiFileText className="manager-icon" />
+                    <div>
+                        <h3>Шаблоны уведомлений</h3>
+                        <p>Создание, редактирование и удаление шаблонов</p>
                     </div>
                     <FiArrowRight className="manager-arrow" />
                 </Link>

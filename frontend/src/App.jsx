@@ -18,6 +18,7 @@ import ApplicationCreate from "./pages/ApplicationCreate";
 import Notifications from "./pages/Notifications";
 import NotificationDetail from "./pages/NotificationDetail";
 import Register from "./pages/Register";
+import NotificationTemplates from "./pages/NotificationTemplates";
 
 export default function App() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
               <Route path="/applications" element={<Applications />} />
               <Route path="/applications/:id" element={<ApplicationDetail />} />
               <Route path="/notifications" element={<Notifications />} />
+              <Route path="/notifications/templates" element={<NotificationTemplates />} />
               <Route path="/notifications/:id/detail" element={<NotificationDetail />} />
             </Route>
           </Route>

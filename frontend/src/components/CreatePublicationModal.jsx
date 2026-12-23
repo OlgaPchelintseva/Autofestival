@@ -37,11 +37,7 @@ export default function CreatePublicationModal({ onClose }) {
         .finally(() => setIsCreating(false));
     };
 
-    const resultTemplates = templates.filter((temp) => ['approved', 'rejected'].includes(temp.type_template));
     const infoTemplates = templates.filter((temp) => temp.type_template === 'info');
-
-    const approvedTemplate = resultTemplates.find((temp) => temp.type_template === 'approved');
-    const rejectedTemplate = resultTemplates.find((temp) => temp.type_template === 'rejected');
 
     const canContinue = publicationType === 'results' || selectedTemplate !== null;
 
@@ -87,35 +83,26 @@ export default function CreatePublicationModal({ onClose }) {
                                     <p>Отправка участникам важной информации о фестивале</p>
                                 </button>
                             </div>
-                            <button type="button" disabled={!publicationType} onClick={() => setStep(2)} className="publication-next">Далее</button>
+                            {publicationType === 'results' ? 
+                                <button type="button" disabled={!publicationType || isCreating} onClick={createPublication} className="publication-submit">{isCreating ? 'Формирование...' : 'Сформировать рассылку'}</button> 
+                                : 
+                                <button type="button" disabled={!publicationType} onClick={() => setStep(2)} className="publication-next">Далее</button>}
+                            
                         </>
                     )}
                     {step === 2 && (isLoading ? (<p>Загрузка шаблона...</p>) : (
                         <>
-                            {publicationType === 'results' ? (
-                                <div className="publication-template-list">
-                                    <div className="publication-template-card">
-                                        <h4>Одобрение заявки</h4>
-                                        <p>{approvedTemplate?.name}</p>
-                                    </div>
-                                    <div className="publication-template-card">
-                                        <h4>Отклонение заявки</h4>
-                                        <p>{rejectedTemplate?.name}</p>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="publication-info-list">
-                                    {infoTemplates.map((temp) => (
-                                        <button
-                                            type="button" 
-                                            key={temp.id} 
-                                            onClick={() => setSelectedTemplate(temp.id)} 
-                                            className={selectedTemplate === temp.id ? 'publication-info-card selected' : 'publication-info-card'}>
-                                            <h4>{temp.name}</h4>
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                        <div className="publication-info-list">
+                                {infoTemplates.map((temp) => (
+                                    <button
+                                        type="button" 
+                                        key={temp.id} 
+                                        onClick={() => setSelectedTemplate(temp.id)} 
+                                        className={selectedTemplate === temp.id ? 'publication-info-card selected' : 'publication-info-card'}>
+                                        <h4>{temp.name}</h4>
+                                    </button>
+                                ))}
+                            </div>
                             <div className="publication-actions">
                                 <button type="button" disabled={!publicationType} onClick={() => setStep(1)} className="publication-back">Назад</button>
                                 <button type="button" disabled={!canContinue || isCreating} onClick={createPublication} className="publication-submit">{isCreating ? 'Формирование...' : 'Сформировать рассылку'}</button>
