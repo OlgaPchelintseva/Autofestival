@@ -19,10 +19,30 @@ class ResultPublicationSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 class ResultDeliverySerializer(serializers.ModelSerializer):
+    participant_name = serializers.SerializerMethodField()
+    car_name = serializers.SerializerMethodField()
+    car_status = serializers.SerializerMethodField()
+
+    def get_participant_name(self, obj):
+        return obj.application.user.get_full_name() or obj.application.user.username
+
+    def get_car_name(self, obj):
+        if obj.application_car:
+            return f'{obj.application_car.brand} {obj.application_car.model}'
+        return None
+
+    def get_car_status(self, obj):
+        if obj.application_car:
+            return obj.application_car.published_status or obj.application_car.status
+        return None
 
     class Meta:
         model = ResultDelivery
-        fields = ('id', 'publication', 'application', 'channel', 'status', 'attempts', 'last_error', 'sent_at', 'processing_started_at', 'is_included')
+        fields = (
+            'id', 'publication', 'application', 'channel', 'status',
+            'attempts', 'last_error', 'sent_at', 'processing_started_at',
+            'is_included', 'participant_name', 'car_name', 'car_status'
+        )
         read_only_fields = fields
 
 class NotificationTemplateSerializer(serializers.ModelSerializer):

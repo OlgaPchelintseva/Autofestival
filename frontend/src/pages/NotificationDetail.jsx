@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "../api/client";
 import formatDate from "../utils/formatDate";
+import { MdCalendarMonth, MdOutlineNotifications, MdOutlineEmail, MdCheckCircle, MdErrorOutline, MdOutlineSchedule, MdAutorenew } from "react-icons/md";
+import { FaTelegramPlane } from "react-icons/fa";
+import { RiUser3Line } from "react-icons/ri";
 
 export default function NotificationDetail(){
     const { id } = useParams();
@@ -84,43 +87,173 @@ export default function NotificationDetail(){
         }
     };
 
+    const getCarStatusLabel = (status) => {
+        switch (status) {
+            case 'approved':
+                return 'Одобрен';
+            case 'rejected':
+                return 'Отклонен';
+            case 'pending':
+                return 'На рассмотрении';
+            default:
+                return 'Не указан';
+        }
+    };
+
+    const getPublicationStatusLabel = (status) => {
+        switch (status) {
+            case 'completed':
+                return 'Завершено';
+            case 'processing':
+                return 'В обработке';
+            case 'partially_failed':
+                return 'Частично неудачно';
+            case 'failed':
+                return 'Ошибка';
+            case 'draft':
+                return 'Черновик';
+            default:
+                return 'Неизвестный статус';
+            }
+    };
+
     return (
         <div className="page-container">
             <div className="content-card">
-                <h2>Детали рассылки</h2>
-                <div className="table-wrapper">
+                <div className="notification-detail-header">
+                    <Link to='/notifications' className="notification-back-link">⇠ Назад к списку</Link>
+                    <div className="notification-header-content">
+                        <div className="notification-info">
+                            <h2>Рассылка №{publication?.id}</h2>
+                            <div className="notification-meta">
+                                <div className="notification-meta-item">
+                                    <MdCalendarMonth className="notification-meta-icon" />
+                                    <div>
+                                        <strong>{publication?.festival_name || '—'}</strong>
+                                        <span>{formatDate(publication?.created_at)}</span>
+                                    </div>
+                                </div>
+                                <div className="notification-meta-item">
+                                    <RiUser3Line className="notification-meta-icon"/>
+                                    <div>
+                                        <strong>{publication?.user_name || '—'}</strong>
+                                        <span>Организатор</span>
+                                    </div>
+                                </div>
+                                <span className={`publication-status status-${publication?.status}`}>{getPublicationStatusLabel(publication?.status)}</span>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div className="notification-statistics">
+                        <div className="notification-stat-card">
+                            <MdOutlineNotifications className="stat-icon stat-total" />
+                            <span>Всего</span>
+                            <strong>{publication?.total_deliveries ?? 0}</strong>
+                        </div>
+                        <div className="notification-stat-card">
+                            <MdOutlineEmail className="stat-icon stat-email" />
+                            <span>Email</span>
+                            <strong>{deliveries.filter(del => del.channel === 'email').length}</strong>
+                        </div>
+                        <div className="notification-stat-card">
+                            <FaTelegramPlane className="stat-icon stat-telegram" />
+                            <span>Telegram</span>
+                            <strong>{deliveries.filter(del => del.channel === 'telegram').length}</strong>
+                        </div>
+                        <div className="notification-stat-card">
+                            <MdCheckCircle className="stat-icon stat-success" />
+                            <span>Успешно</span>
+                            <strong>{publication?.sent_count ?? 0}</strong>
+                        </div>
+                        <div className="notification-stat-card">
+                            <MdErrorOutline className="stat-icon stat-error" />
+                            <span>Ошибки</span>
+                            <strong>{publication?.failed_count ?? 0}</strong>
+                        </div>
+                        <div className="notification-stat-card">
+                            <MdOutlineSchedule className="stat-icon stat-pending" />
+                            <span>Ожидают</span>
+                            <strong>{publication?.pending_count ?? 0}</strong>
+                        </div>
+                        <div className="notification-stat-card">
+                            <MdAutorenew className="stat-icon stat-processing" />
+                            <span>В процессе</span>
+                            <strong>{publication?.processing_count ?? 0}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div className="notification-deliveries-wrapper">
                     {error && <div className="message-error">{error}</div>}
                     {(publication?.status === 'failed' || publication?.status === 'partially_failed') && <button type="button" onClick={handleRetry}>Повторить рассылку</button>}
-                    <table className="data-table">
+                    <table className="notification-deliveries-table">
                         <thead>
                             <tr>
-                                <th>№ уведомления</th>
-                                <th>ID заявки</th>
+                                <th>Участник</th>
+                                <th>Автомобиль</th>
+                                <th>Результат рассмотрения</th>
                                 <th>Способ связи</th>
-                                <th>Статус отправки уведомления</th>
+                                <th>Статус отправки</th>
                                 <th>Количество попыток</th>
                                 <th>Последняя ошибка</th>
-                                <th>Дата успешной отправки уведомления</th>
-                                <th>Начало обработки уведомления</th>
+                                <th>Дата отправки</th>
+                                <th>Начало обработки</th>
+                                <th>Заявка</th>
                             </tr>
                         </thead>
                         <tbody>
                             {deliveries.length > 0 ? (
                                 deliveries.map((del) => (
                                     <tr key={del.id}>
-                                        <td>{del.id}</td>
-                                        <td><Link to={`/applications/${del.application}`}>Заявка {del.application}</Link></td>
-                                        <td>{getChannelLabel(del.channel)}</td>
-                                        <td>{getStatusLabel(del.status)}</td>
+                                        <td>{del.participant_name || '—'}</td>
+                                        <td>{del.car_name || '—'}</td>
+                                        <td>
+                                            <span className={`car-status car-${del.car_status}`}>
+                                                {getCarStatusLabel(del.car_status)}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span className={`delivery-channel channel-${del.channel}`}>
+                                                {del.channel === 'email' ? (
+                                                    <>
+                                                        <MdOutlineEmail />
+                                                        Email
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <FaTelegramPlane />
+                                                        Telegram
+                                                    </>
+                                                )}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span className={`delivery-status delivery-${del.status}`}>
+                                                {getStatusLabel(del.status)}
+                                            </span>
+                                        </td>
                                         <td>{del.attempts}</td>
-                                        <td>{del.last_error || '—'}</td>
+                                        <td className="delivery-error-cell">
+                                            {del.last_error ? (
+                                                <span title={del.last_error}>
+                                                    {del.last_error}
+                                                </span>
+                                            ) : (
+                                                '—'
+                                            )}
+                                        </td>
                                         <td>{formatDate(del.sent_at)}</td>
                                         <td>{formatDate(del.processing_started_at)}</td>
+                                        <td>
+                                            <Link to={`/applications/${del.application}`} className="delivery-application-link">
+                                                Заявка #{del.application}
+                                            </Link>
+                                        </td>
                                     </tr>
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={8}>{deliveries.length > 0 ? 'По выбранным фильтрам уведомлений не найдено' : 'Список уведомлений пуст'}</td>
+                                    <td colSpan={10}>{deliveries.length > 0 ? 'По выбранным фильтрам уведомлений не найдено' : 'Список уведомлений пуст'}</td>
                                 </tr>
                             )}
                         </tbody>
