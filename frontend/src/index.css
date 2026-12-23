@@ -2354,3 +2354,141 @@ footer a:hover{
     line-height: 1.4;
     cursor: help;
 }
+
+/* ИСТОРИЯ ФЕСТИВАЛЕЙ */
+
+.festival-history-content {
+    padding: 1.5rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background:
+        linear-gradient(
+            120deg,
+            var(--glass-highlight) 0%,
+            transparent 25%,
+            var(--glass-reflection) 50%,
+            transparent 75%
+        ),
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    box-shadow:
+        inset 0 0 3rem var(--shadow),
+        0 0 1rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.festival-history-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.festival-history-filters > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.festival-history-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.festival-history-filters input,
+.festival-history-filters select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.festival-history-reset {
+    padding: 0.75rem 1rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.festival-history-reset:hover {
+    background: var(--glass-highlight);
+    border-color: var(--accent);
+}
+
+.festival-history-filters input:focus,
+.festival-history-filters select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.1rem var(--glow);
+}
+
+.festival-history-count {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.festival-history-count strong {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.festival-history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 0.1rem solid var(--border);
+    border-radius: 1rem;
+}
+
+.festival-history-table {
+    width: 100%;
+    min-width: 65rem;
+    border-collapse: collapse;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.festival-history-table th {
+    padding: 1.2rem 1rem;
+    border-bottom: 0.1rem solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.festival-history-table td {
+    padding: 1.1rem 1rem;
+    border-bottom: 0.1rem solid var(--border);
+    color: var(--text-primary);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.festival-history-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.festival-history-table tbody tr:hover {
+    background: var(--glass-highlight);
+}
+
+.festival-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
