@@ -2492,3 +2492,154 @@ footer a:hover{
 .festival-history-table tbody tr:last-child td {
     border-bottom: none;
 }
+
+/* СПИСОК ЗАЯВОК */
+
+.applications-page {
+    width: 100%;
+    padding: 2rem;
+}
+
+.applications-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 2rem;
+}
+
+.applications-title {
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.applications-content {
+    padding: 1.5rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background:
+        linear-gradient(
+            120deg,
+            var(--glass-highlight) 0%,
+            transparent 25%,
+            var(--glass-reflection) 50%,
+            transparent 75%
+        ),
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    box-shadow:
+        inset 0 0 3rem var(--shadow),
+        0 0 1rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.applications-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.applications-filters label {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.applications-filters select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.applications-filters select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem var(--glow);
+}
+
+.applications-reset {
+    padding: 0.75rem 1rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.applications-reset:hover {
+    background: var(--glass-highlight);
+    border-color: var(--accent);
+}
+
+.applications-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 0.1rem solid var(--border);
+    border-radius: 1rem;
+}
+
+.applications-table {
+    width: 100%;
+    min-width: 65rem;
+    border-collapse: collapse;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.applications-table th {
+    padding: 1.2rem 1rem;
+    border-bottom: 0.1rem solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.applications-table td {
+    padding: 1.1rem 1rem;
+    border-bottom: 0.1rem solid var(--border);
+    color: var(--text-primary);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.applications-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.applications-table tbody tr:hover {
+    background: var(--glass-highlight);
+}
+
+.applications-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.application-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.application-link:hover {
+    opacity: 0.7;
+}

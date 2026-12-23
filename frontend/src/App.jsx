@@ -11,7 +11,7 @@ import ManagerRoom from "./pages/ManagerRoom";
 import FestivalHistory from "./pages/FestivalHistory";
 import FestivalForm from "./pages/FestivalForm";
 import FestivalDetail from "./pages/FestivalDetail";
-import Applications from "./pages/ApplicationsOrganizer";
+import ApplicationsOrganizer from "./pages/ApplicationsOrganizer";
 import ApplicationDetail from "./pages/ApplicationDetailOrganizer";
 import CarDetail from "./pages/CarDetail";
 import ApplicationCreate from "./pages/ApplicationCreate";
@@ -45,7 +45,7 @@ export default function App() {
               <Route path="/festivals/create" element={<FestivalForm />} />
               <Route path="/festivals/edit/:id" element={<FestivalForm />} />
               <Route path="/festivals/:id" element={<FestivalDetail />} />
-              <Route path="/applications" element={<Applications />} />
+              <Route path="/applications" element={<ApplicationsOrganizer />} />
               <Route path="/applications/:id" element={<ApplicationDetail />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/notifications/templates" element={<NotificationTemplates />} />
