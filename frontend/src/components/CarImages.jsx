@@ -134,7 +134,7 @@ export default function CarImages({
     };
 
     return (
-        <div>
+        <div className="car-images-section">
             <div className="car-image-header">
                 <h3>Фотографии автомобиля</h3>
                 <span className="car-image-counter">{totalImages} / 10</span>
@@ -157,7 +157,10 @@ export default function CarImages({
                 <div className="car-image-grid">
                     {visibleImage.map((image) => (
                         <div 
-                            className={`car-image-item ${dragOverImage?.id === image.id ? 'drag-over' : ''}`} 
+                            className={`car-image-item 
+                                        ${dragOverImage?.id === image.id ? 'drag-over' : ''}
+                                        ${draggedImage?.id === image.id ? 'dragging' : ''}
+                            `}
                             key={image.id} 
                             draggable='true' 
                             onDragStart={() => handleDragStart(image)} 

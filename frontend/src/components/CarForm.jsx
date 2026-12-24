@@ -33,32 +33,31 @@ export default function CarForm({initialData, onSubmit, error, setError, onCance
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                <label>
-                    Марка:
-                    <input type="text" name="brand" value={formData.brand} onChange={handleChange} required />
-                </label>
-                <label>
-                    Модель:
-                    <input type="text" name="model" value={formData.model} onChange={handleChange} required />
-                </label>
-                <label>
-                    Год выпуска:
-                    <input type="number" name="year" value={formData.year} onChange={handleChange} required />
-                </label>
-                <label>
-                    Госномер:
-                    <input type="text" name="license_plate" value={formData.license_plate} onChange={handleChange} required/>
-                </label>
+        <div className="car-form-section">
+            <form id="car-edit-form" className="car-form" onSubmit={handleSubmit}>
+                <h3>Основные характеристики</h3>
+                <div className="car-form-info">
+                    <label>
+                        Марка:
+                        <input type="text" name="brand" value={formData.brand} onChange={handleChange} required />
+                    </label>
+                    <label>
+                        Модель:
+                        <input type="text" name="model" value={formData.model} onChange={handleChange} required />
+                    </label>
+                    <label>
+                        Год выпуска:
+                        <input type="number" name="year" value={formData.year} onChange={handleChange} required />
+                    </label>
+                    <label>
+                        Госномер:
+                        <input type="text" name="license_plate" value={formData.license_plate} onChange={handleChange} required/>
+                    </label>
+                </div>
                 <label>
                     Описание:
                     <textarea name="description" value={formData.description} onChange={handleChange} />
                 </label>
-                <div>
-                    <button type="submit">Сохранить</button>
-                    <button type="button" onClick={onCancel}>Отмена</button>
-                </div>
 
                 {error && <p className="message-error">{error}</p>}
             </form>

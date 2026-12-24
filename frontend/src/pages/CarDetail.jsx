@@ -74,25 +74,30 @@ export default function CarDetail(){
     return(
         <div>
             {isEditing ? (
-                <div>
+                <div className="car-edit-page">
                     <h2>Редактирование автомобиля</h2>
-                    <CarForm 
-                        initialData={car} 
-                        onSubmit={handleEditCar} 
-                        onCancel={handleCancel} 
-                        error={error} 
-                        setError={setError} 
-                    />
-                    <CarImages 
-                        images={car.images} 
-                        carId={car.id} 
-                        error={error} 
-                        setError={setError} 
-                        onImagesChange={refreshCar} 
-                        onSelectedImagesChange={setNewImages}
-                        deletedImages={deletedImages}
-                        onDeletedImagesChange={setDeletedImages}
-                    />
+                    <div className="car-edit-card">
+                        <CarForm 
+                            initialData={car} 
+                            onSubmit={handleEditCar} 
+                            error={error} 
+                            setError={setError} 
+                        />
+                        <CarImages 
+                            images={car.images} 
+                            carId={car.id} 
+                            error={error} 
+                            setError={setError} 
+                            onImagesChange={refreshCar} 
+                            onSelectedImagesChange={setNewImages}
+                            deletedImages={deletedImages}
+                            onDeletedImagesChange={setDeletedImages}
+                        />
+                        <div className="profile-edit-actions car-edit-actions">
+                            <button type="submit" className="profile-save-button" form="car-edit-form">Сохранить</button>
+                            <button type="button" className="profile-cancel-button" onClick={handleCancel}>Отмена</button>
+                        </div>
+                    </div>
                 </div>
             ) : (
                 <div className="car-detail-view">
