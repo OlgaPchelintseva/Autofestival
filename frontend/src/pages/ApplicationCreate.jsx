@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import api from "../api/client"
+import { FaTelegram } from "react-icons/fa";
+import { TbMailCheck } from "react-icons/tb";
 
 export default function ApplicationCreate(){
     const [cars, setCars] = useState([]);
@@ -79,43 +81,82 @@ export default function ApplicationCreate(){
     };
 
     return (
-        <>
+        <div className="application-page">
             {festival && !showTelegramModal && (
-                <form onSubmit={handleSubmit}>
-                    <h2>Регистрация заявки на участие в {festival.name}</h2>
-                    <div>
-                        <h3>Выберите автомобили</h3>
+                <form className="application-form" onSubmit={handleSubmit}>
+                    <div className="application-header">
+                        <p>Регистрация на фестиваль</p>
+                        <h1>{festival.name}</h1>
+                        <p className="application-description">
+                            Твой автомобиль достоин главной сцены — стань частью фестиваля!
+                        </p>
+                    </div>
+                    <div className="application-section">
+                        <h2>Выберите автомобили</h2>
                         {cars.length > 0 ? (
-                            cars.map((car) => (
-                                <div key={car.id}>
-                                    <input type="checkbox" onChange={() => handleCarChange(car.id)} checked={selectedCars.includes(car.id)} />
-                                    <p>{car.brand} {car.model} {car.year}</p>
-                                    <p>{car.license_plate}</p>
-                                </div>
-                            ))
-                        ) : (<p>Автомобилей нет</p>)}
+                            <div className="application-cars">
+                                {cars.map((car) => {
+                                    const mainImage = car.images?.find((image) => image.is_main === true);
+                                    const isSelected = selectedCars.includes(car.id);
+                                    return (
+                                        <label key={car.id} className={`application-car-card ${isSelected ? 'selected' : ''}`}>
+                                            <input type="checkbox" onChange={() => handleCarChange(car.id)} checked={isSelected} />
+                                            {isSelected && (<span className="application-car-check">✓</span>)}
+                                            <div className="application-car-image">
+                                                {mainImage ? <img src={mainImage.image} alt={`${car.brand} ${car.model}`} /> : <p>Нет фотографии</p>}
+                                            </div>
+                                            <div className="application-car-info">
+                                                <h3>{car.brand} {car.model}</h3>
+                                                <p>{car.year} · {car.license_plate}</p>
+                                            </div>
+                                        </label>
+                                    );
+                                })}
+                            </div>
+                        ) : (
+                            <p className="application-empty">Автомобилей нет. Добавьте автомобиль в свой гараж.</p>
+                        )}
                     </div>
-                    <h3>Выберите способ доставки уведомления</h3>
-                    <p>После рассмотрения звявки вам придет уведомление о результатах в выбранный канал связи </p>
-                    <div>
-                        <input type="radio" name="notifyChannel" value={'telegram'} onChange={(e) => setNotifyChannel(e.target.value)} checked={notifyChannel === 'telegram'} />Телеграмм
-                        <input type="radio" name="notifyChannel" value={'email'} onChange={(e) => setNotifyChannel(e.target.value)} checked={notifyChannel === 'email'} />Email
+                    <div className="application-section">
+                        <h2>Выберите способ доставки уведомления</h2>
+                        <p>После рассмотрения заявки вам придет уведомление о результатах в выбранный канал связи </p>
+                        <div className="application-notifications">
+                            <label className={`application-notification-card ${notifyChannel === 'telegram' ? 'selected' : ''}`}>
+                                <input type="radio" name="notifyChannel" value='telegram' onChange={(e) => setNotifyChannel(e.target.value)} checked={notifyChannel === 'telegram'} />
+                                <FaTelegram className="application-notification-icon" />
+                                <span className="application-notification-info">
+                                    <strong>Telegram</strong>
+                                    <small>Уведомление придет в ваш Telegram</small>
+                                </span>
+                            </label>
+                            <label className={`application-notification-card ${notifyChannel === 'email' ? 'selected' : ''}`}>
+                                <input type="radio" name="notifyChannel" value='email' onChange={(e) => setNotifyChannel(e.target.value)} checked={notifyChannel === 'email'} />
+                                <TbMailCheck className="application-notification-icon" />
+                                <span className="application-notification-info">
+                                    <strong>Email</strong>
+                                    <small>Уведомление придет на вашу почту</small>
+                                </span>
+                            </label>
+                        </div>
                     </div>
-                    <button type="submit">Отправить заявку</button>
-
-                    {error && <div className="message-error">{error}</div>}
+                    <div className="application-actions">
+                        <button type="submit" className="application-submit">Отправить заявку</button>
+                        {error && <div className="message-error">{error}</div>}
+                    </div>  
                 </form>
             )}
 
             {showTelegramModal && (
-                <div className="modal-overlay">
-                    <div className="modal">
+                <div className="application-modal-overlay">
+                    <div className="application-modal">
+                        <FaTelegram className="application-modal-icon" />
                         <p>Для получения уведомлений о результате рассмотрения заявки подключите Telegram</p>
-                        <a href={telegramLink} target="_blank" rel="noopener noreferrer">Перейдите в Telegram</a>
-                        <button type="button" onClick={() => navigate('/my-profile')} >Получить ответ на почту</button>
+                        <a href={telegramLink} target="_blank" rel="noopener noreferrer" className="application-telegram-link">Перейдите в Telegram</a>
+                        <span className="application-modal-divider">или</span>
+                        <button type="button" onClick={() => navigate('/my-profile')} className="application-email-button" >Получить ответ на почту</button>
                     </div>
                 </div>
             )}
-        </>
-    )
+        </div>
+    );
 }

@@ -3734,3 +3734,372 @@ footer a:hover{
     outline: 0.15rem solid var(--accent);
     outline-offset: 0.25rem;
 }
+
+/* РЕГИСТРАЦИЯ ЗАЯВКИ НА УЧАСТИЕ */
+
+.application-page {
+    width: 90%;
+    max-width: 90rem;
+    margin: 3rem auto;
+    color: var(--text-primary);
+}
+
+.application-form {
+    padding: 2.5rem 3rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--glass);
+    box-shadow: 0 0.5rem 2rem var(--shadow);
+    backdrop-filter: blur(1.5rem);
+    -webkit-backdrop-filter: blur(1.5rem);
+}
+
+.application-header {
+    padding-bottom: 1.8rem;
+    margin-bottom: 2rem;
+    border-bottom: 0.1rem solid var(--line);
+}
+
+.application-header > p:first-child {
+    margin: 0 0 0.8rem;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.application-header h1 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.application-header .application-description {
+    margin: 0.8rem 0 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.application-section {
+    margin-bottom: 2.5rem;
+}
+
+.application-section h2 {
+    margin: 0 0 1.5rem;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.application-cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.application-car-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 0.1rem solid var(--border);
+    border-radius: 1rem;
+    background: var(--glass);
+    box-shadow: 0 0.4rem 1.2rem var(--shadow);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.application-car-card:hover {
+    transform: translateY(-0.2rem);
+    border-color: var(--accent);
+    box-shadow: 0 0.6rem 1.5rem var(--glow);
+}
+
+.application-car-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 1.2rem var(--glow);
+}
+
+.application-car-image {
+    width: 100%;
+    height: 13rem;
+    overflow: hidden;
+    background: var(--bg-page);
+}
+
+.application-car-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.application-car-card:hover .application-car-image img {
+    transform: scale(1.04);
+}
+
+.application-car-image p {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.application-car-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.2rem 1.3rem;
+}
+
+.application-car-info h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.application-car-info p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+.application-car-card input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.application-car-check {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 0.2rem 0.8rem var(--glow);
+}
+
+.application-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 10rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 0.1rem dashed var(--border);
+    border-radius: 1rem;
+    background: var(--glass);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* СПОСОБЫ ПОЛУЧЕНИЯ УВЕДОМЛЕНИЙ */
+
+.application-notifications {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.application-notification-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.3rem 1.5rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1rem;
+    background: var(--glass);
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.application-notification-card:hover {
+    transform: translateY(-0.15rem);
+    border-color: var(--accent);
+    box-shadow: 0 0.5rem 1.2rem var(--glow);
+}
+
+.application-notification-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 1.2rem var(--glow);
+}
+
+.application-notification-card input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.application-notification-icon {
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    color: var(--accent);
+}
+
+.application-notification-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.application-notification-info strong {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.application-notification-info small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.application-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.application-submit {
+    padding: 1rem 3rem;
+    border: none;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #5d2aa4, #9746e2);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0.4rem 1.2rem var(--glow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.application-submit:hover {
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.6rem 1.5rem var(--glow);
+}
+
+/* МОДАЛЬНОЕ ОКНО ПОДКЛЮЧЕНИЯ TELEGRAM */
+
+.application-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+}
+
+.application-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 30rem;
+    padding: 2.5rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--glass);
+    box-shadow: 0 0.5rem 2rem var(--shadow);
+    backdrop-filter: blur(1.5rem);
+    -webkit-backdrop-filter: blur(1.5rem);
+    text-align: center;
+}
+
+.application-modal-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--accent);
+}
+
+.application-modal p {
+    max-width: 23rem;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.application-telegram-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(135deg, #5d2aa4, #9746e2);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0.4rem 1.2rem var(--glow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.application-telegram-link:hover {
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.6rem 1.5rem var(--glow);
+}
+
+/* РАЗДЕЛИТЕЛЬ В TELEGRAM-МОДАЛЬНОМ ОКНЕ */
+.application-modal-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.application-modal-divider::before,
+.application-modal-divider::after {
+    content: '';
+    flex: 1;
+    height: 0.1rem;
+    background: var(--line);
+}
+
+.application-email-button {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.8rem;
+    background: var(--glass);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.application-email-button:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0.4rem 1.2rem var(--glow);
+}
