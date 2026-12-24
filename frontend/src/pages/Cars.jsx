@@ -49,29 +49,48 @@ export default function Cars(){
     };
 
     return (
-        <div className="page-container">
+        <div className="cars-page">
+            <div className="cars-header">
+                <h1>Мой гараж</h1>
+                <button className="cars-add-button" onClick={() => setIsCreating(true)}>Добавить автомобиль</button>
+            </div>
             <div className="cars-list">
                 {listCars.length > 0 ? (
                     listCars.map((car) => {
                         const mainImage = car.images.find((image) => image.is_main === true);
 
                         return (
-                            <div className="car-card" key={car.id}>
-                                <p><Link to={`/cars/${car.id}`}>{car.brand} {car.model}</Link></p>
-                                <p>{car.license_plate}</p>
-                                
-                                {mainImage ? (<img className="car-photo" src={mainImage.image} alt={`${car.brand} ${car.model}`} />) : (<p>Фотографий нет</p>)}
-                            </div>
-                        )
+                            <Link to={`/cars/${car.id}`} className="car-card" key={car.id}>
+                                <div className="car-card-image">
+                                    {mainImage ? (<img src={mainImage.image} alt={`${car.brand} ${car.model}`} />) : (<p>Фотографий нет</p>)}
+                                </div>
+                                <div className="car-card-info">
+                                    <p className="car-card-title" >{car.brand} {car.model}</p>
+                                    <p>{car.year}</p>
+                                    <p>{car.license_plate}</p>
+                                </div>
+                            </Link>
+                        );
                     })
-                ) : (<p>Автомобилей нет</p>)}
+                ) : (<p className="cars-empty">Автомобилей нет</p>)}
             </div>
 
-            <button className="btn" onClick={() => setIsCreating(true)}>Добавить автомобиль</button>
+            
             {isCreating && (
-                <div className="content-card">
-                    <CarForm onSubmit={handleCreateCar} error={error} setError={setError} onCancel={handleCancel}/>
-                    <CarImages onSelectedImagesChange={setImages} error={error} setError={setError}/>
+                <div className="car-modal-overlay" onClick={handleCancel}>
+                    <div className="car-modal-content" onClick={(e) => e.stopPropagation()}>
+                        <div className="car-modal-header">
+                            <h2>Добавление автомобиля</h2>
+                        </div>
+                        <div className="car-modal-body">
+                            <CarForm onSubmit={handleCreateCar} error={error} setError={setError} />
+                            <CarImages onSelectedImagesChange={setImages} error={error} setError={setError}/>
+                        </div>
+                        <div className="car-modal-actions">
+                            <button type="submit" form="car-edit-form" className="profile-save-button">Сохранить</button>
+                            <button type="button" onClick={handleCancel} className="profile-cancel-button">Отмена</button>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
