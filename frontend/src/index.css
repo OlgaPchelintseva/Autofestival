@@ -4103,3 +4103,84 @@ footer a:hover{
     border-color: var(--accent);
     box-shadow: 0 0.4rem 1.2rem var(--glow);
 }
+
+/* ДЕТАЛЬНАЯ СТРАНИЦА ФЕСТИВАЛЯ */
+
+.festival-registration-period{
+    color: #c42d45;
+    font-weight: 700;
+}
+
+.festival-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.festival-detail-actions .festival-edit,
+.festival-publication-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 3rem;
+    margin: 0;
+}
+
+.festival-publication-status {
+    padding: 0.7rem 1.2rem;
+    border: 0.1rem solid transparent;
+    border-radius: 2rem;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.festival-publication-status.published {
+    border-color: #22c875;
+    background: #159957;
+    box-shadow: 0 0 1rem rgba(34, 200, 117, 0.3);
+}
+
+.festival-publication-status.unpublished {
+    border-color: #ff5b65;
+    background: #d93645;
+    box-shadow: 0 0 1rem rgba(255, 75, 85, 0.3);
+}
+
+.festival-detail-actions .festival-edit {
+    padding: 0.9rem 1.8rem;
+    border: none;
+    border-radius: 3rem;
+    background: linear-gradient(135deg, #5d2aa4, #9746e2);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0.4rem 1.2rem var(--glow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.festival-detail-actions .festival-edit:hover {
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.6rem 1.5rem var(--glow);
+}
+
+.festival-back {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+    padding-left: 2rem;
+    margin-bottom: 2rem;
+}
+
+.festival-back:hover {
+    color: var(--accent);
+}
