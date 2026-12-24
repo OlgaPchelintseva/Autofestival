@@ -2643,3 +2643,296 @@ footer a:hover{
 .application-link:hover {
     opacity: 0.7;
 }
+
+/* ГАЛЕРЕЯ ФОТОГРАФИЙ НА ДЕТАЛЬНОЙ СТРАНИЦЕ ЗАЯВКИ */
+
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+}
+
+.photo-lightbox-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.photo-lightbox-content img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 1rem;
+    box-shadow: 0 0 3rem rgba(0, 0, 0, 0.5);
+}
+
+.photo-lightbox-content button {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0.1rem solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+    backdrop-filter: blur(0.5rem);
+    -webkit-backdrop-filter: blur(0.5rem);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.photo-lightbox-content button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.photo-lightbox-close {
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem !important;
+}
+
+.photo-lightbox-prev {
+    left: 1rem;
+}
+
+.photo-lightbox-next {
+    right: 1rem;
+}
+
+.photo-lightbox-counter {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.car-images-section {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
+
+.car-images-section > p {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.car-images-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.car-image-button {
+    width: 100%;
+    height: 16rem;
+    padding: 0;
+    overflow: hidden;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.8rem;
+    background: var(--glass);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.car-image-button img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.car-image-button:hover {
+    transform: scale(1.04);
+    border-color: var(--accent);
+    box-shadow: 0 0 1rem var(--glow);
+}
+
+
+/* ДЕТАЛЬНАЯ СТРАНИЦА ЗАЯВКИ */
+
+.application-detail-page {
+    width: 100%;
+    padding: 2rem;
+}
+
+.application-detail-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 2rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--glass);
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+}
+
+.application-detail-title {
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.application-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.2rem;
+    background:
+        linear-gradient(
+            120deg,
+            var(--glass-highlight) 0%,
+            transparent 25%,
+            var(--glass-reflection) 50%,
+            transparent 75%
+        ),
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    box-shadow:
+        inset 0 0 2rem var(--shadow),
+        0 0 1rem color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.application-info p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.application-info strong {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.application-car-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background:
+        linear-gradient(
+            120deg,
+            var(--glass-highlight) 0%,
+            transparent 25%,
+            var(--glass-reflection) 50%,
+            transparent 75%
+        ),
+        var(--glass);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    box-shadow:
+        inset 0 0 2rem var(--shadow),
+        0 0 1rem color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.application-car-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 3rem;
+}
+
+.application-car-info {
+    margin-bottom: 1.5rem;
+    flex: 0 0 auto;
+}
+
+.application-car-info p {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.application-car-info p:first-child {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.application-car-info strong {
+    font-weight: 700;
+}
+
+.application-car-status {
+    flex: 0 0 17rem;
+    width: 17rem;
+    min-width: 17rem;
+}
+
+.application-car-status h3 {
+    margin: 0 0 0.8rem;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.car-status-select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    padding-right: 2.8rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 2rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.car-status-pending {
+    color: #a36bea;
+    background-color: rgba(133, 63, 232, 0.12);
+    border-color: rgba(133, 63, 232, 0.4);
+    border-radius: 2rem;
+}
+
+.car-status-approved {
+    color: #278b50;
+    background-color: rgba(39, 139, 80, 0.12);
+    border-color: rgba(39, 139, 80, 0.4);
+    border-radius: 2rem;
+}
+
+.car-status-rejected {
+    color: #c54c4c;
+    background-color: rgba(197, 76, 76, 0.12);
+    border-color: rgba(197, 76, 76, 0.4);
+    border-radius: 2rem;
+}
+
+.car-status-select:focus {
+    box-shadow: 0 0 0 0.2rem var(--glow);
+}
