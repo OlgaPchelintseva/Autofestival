@@ -43,6 +43,23 @@ export default function NotificationDetail(){
         return () => clearInterval(interval);
      }, [publication?.status, id])
 
+    const handleStart = async () => {
+        setError('');
+        try {
+            await api.post(`/api/notifications/history/${id}/start/`);
+            fetchDeliveries();
+            fetchPublication();
+        } catch (err) {
+            const data = err.response?.data;
+            if (data) {
+                const messages = Object.values(data).flat().join('; ');
+                setError(messages || 'Ошибка запуска рассылки');
+            } else {
+                setError('Нет связи с сервером');
+            }
+        }
+    };
+
     const handleRetry = async () => {
         setError('');
         try {
@@ -73,17 +90,6 @@ export default function NotificationDetail(){
                 return 'Ошибка';
             default:
                 return 'Неизвестный статус';
-        }
-    };
-
-    const getChannelLabel = (channel) => {
-        switch (channel) {
-            case 'email':
-                return 'Электронная почта';
-            case 'telegram':
-                return 'Telegram';
-            default:
-                return 'Неизвестный канал';
         }
     };
 
@@ -185,7 +191,8 @@ export default function NotificationDetail(){
                 </div>
                 <div className="notification-deliveries-wrapper">
                     {error && <div className="message-error">{error}</div>}
-                    {(publication?.status === 'failed' || publication?.status === 'partially_failed') && <button type="button" onClick={handleRetry}>Повторить рассылку</button>}
+                    {publication?.status === 'draft' && (<button className="notification-action-button" type="button" onClick={handleStart}>Запустить рассылку</button>)}
+                    {(publication?.status === 'failed' || publication?.status === 'partially_failed') && (<button className="notification-action-button" type="button" onClick={handleRetry}>Повторить рассылку</button>)}
                     <table className="notification-deliveries-table">
                         <thead>
                             <tr>

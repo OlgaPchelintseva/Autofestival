@@ -4184,3 +4184,25 @@ footer a:hover{
 .festival-back:hover {
     color: var(--accent);
 }
+
+/* КНОПКИ УПРАВЛЕНИЯ РАССЫЛКОЙ */
+
+.notification-action-button {
+    padding: 0.9rem 1.8rem;
+    margin: 0.5rem 1rem;
+    border: none;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #5d2aa4, #9746e2);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0.4rem 1.2rem var(--glow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.notification-action-button:hover {
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.6rem 1.5rem var(--glow);
+}
