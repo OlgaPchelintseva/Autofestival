@@ -33,8 +33,8 @@ export default function CarForm({initialData, onSubmit, error, setError, onCance
     }
 
     return (
-        <div className="form-card">
-            <form className="app-form" onSubmit={handleSubmit}>
+        <div>
+            <form onSubmit={handleSubmit}>
                 <label>
                     Марка:
                     <input type="text" name="brand" value={formData.brand} onChange={handleChange} required />
@@ -55,9 +55,9 @@ export default function CarForm({initialData, onSubmit, error, setError, onCance
                     Описание:
                     <textarea name="description" value={formData.description} onChange={handleChange} />
                 </label>
-                <div className="form-buttons">
-                    <button className="btn" type="submit">Сохранить</button>
-                    <button className="btn btn-secondary" type="button" onClick={onCancel}>Отмена</button>
+                <div>
+                    <button type="submit">Сохранить</button>
+                    <button type="button" onClick={onCancel}>Отмена</button>
                 </div>
 
                 {error && <p className="message-error">{error}</p>}

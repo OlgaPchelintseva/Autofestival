@@ -12,6 +12,8 @@ export default function CarDetail(){
     const [error, setError] = useState('');
     const { id } = useParams();
     const [isEditing, setIsEditing] = useState(false);
+    const [newImages, setNewImages] = useState([]);
+    const [deletedImages, setDeletedImages] = useState([]);
 
     useEffect(() => {
         if (!id) return;
@@ -23,7 +25,22 @@ export default function CarDetail(){
     const handleEditCar = async (data) => {
         try {
             await api.patch(`/api/cars/${id}/`, data);
+
+            for (const imageId of deletedImages){
+                await api.delete(`/api/cars/${id}/images/${imageId}/`);
+            }
+
+            for (const image of newImages){
+                const formData = new FormData();
+                formData.append('image', image);
+
+                await api.post(`/api/cars/${id}/images/`, formData);
+            }
+
+            setNewImages([]);
+            setDeletedImages([]);
             const res = await api.get(`/api/cars/${id}/`);
+            
             setCar(res.data);
             setIsEditing(false);
             setError('');
@@ -36,10 +53,12 @@ export default function CarDetail(){
                 setError('Нет связи с сервером');
             }
         }
-    }
+    };
 
     function handleCancel() {
         setIsEditing(false)
+        setNewImages([]);
+        setDeletedImages([]);
         setError('');
     };
 
@@ -57,8 +76,23 @@ export default function CarDetail(){
             {isEditing ? (
                 <div>
                     <h2>Редактирование автомобиля</h2>
-                    <CarForm initialData={car} onSubmit={handleEditCar} onCancel={handleCancel} error={error} setError={setError} />
-                    <CarImages images={car.images} carId={car.id} error={error} setError={setError} onImagesChange={refreshCar} />
+                    <CarForm 
+                        initialData={car} 
+                        onSubmit={handleEditCar} 
+                        onCancel={handleCancel} 
+                        error={error} 
+                        setError={setError} 
+                    />
+                    <CarImages 
+                        images={car.images} 
+                        carId={car.id} 
+                        error={error} 
+                        setError={setError} 
+                        onImagesChange={refreshCar} 
+                        onSelectedImagesChange={setNewImages}
+                        deletedImages={deletedImages}
+                        onDeletedImagesChange={setDeletedImages}
+                    />
                 </div>
             ) : (
                 <div className="car-detail-view">
