@@ -3,6 +3,9 @@ import api from "../api/client";
 import { useParams } from "react-router-dom";
 import CarForm from "../components/CarForm";
 import CarImages from "../components/CarImages";
+import { MdCalendarMonth } from "react-icons/md";
+import { IoCarSport } from "react-icons/io5";
+import { CiViewList } from "react-icons/ci";
 
 export default function CarDetail(){
     const [car, setCar] = useState(null);
@@ -50,31 +53,61 @@ export default function CarDetail(){
     }
 
     return(
-        <div className="page-container">
+        <div>
             {isEditing ? (
-                <div className="content-card">
-                    <h2 className="page-title">Редактирование автомобиля</h2>
+                <div>
+                    <h2>Редактирование автомобиля</h2>
                     <CarForm initialData={car} onSubmit={handleEditCar} onCancel={handleCancel} error={error} setError={setError} />
                     <CarImages images={car.images} carId={car.id} error={error} setError={setError} onImagesChange={refreshCar} />
                 </div>
             ) : (
-                <div className="content-card">
-                    <h2 className="page-title">{car.brand} {car.model}</h2>
-                    <div className="info-section">
-                        <p>Год выпуска: {car.year}</p>
-                        <p>Госномер: {car.license_plate}</p>
-                        <p>Описание: {car.description}</p>
-                    </div>
-                    <div className="car-photos">
-                        <h3 className="section-title">Фотографии</h3>
+                <div className="car-detail-view">
+                    <div className="car-detail-hero">
                         {car.images.length > 0 ? (
-                            car.images.map((image) => (
-                                <img className="car-photo" key={image.id} src={image.image} alt={`${car.brand} ${car.model}`} />
-                            ))
-                        ) : (<p>Фотографий нет</p>)}
+                            <img className="car-detail-hero-image" src={car.images[0].image} alt={`${car.brand} ${car.model}`}/>
+                        ) : (
+                            <div className="car-detail-no-image">Фотографий нет</div>
+                        )}
+                        <div className="car-detail-hero-overlay">
+                            <div className="car-detail-hero-heading">
+                                <h2>{car.brand} {car.model}</h2>
+                                <button type="button" onClick={() => setIsEditing(true)}>Редактировать</button>
+                            </div>
+                            <div className="car-detail-characteristics">
+                                <div>
+                                    <MdCalendarMonth className="car-detail-icon" />
+                                    <div>
+                                        <span>Год выпуска</span>
+                                        <p>{car.year}</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <IoCarSport className="car-detail-icon" />
+                                    <div>
+                                        <span>Госномер</span>
+                                        <p>{car.license_plate}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-
-                    <button className="btn" onClick={() => setIsEditing(true)}>Редактировать</button>
+                    <div className="car-detail-description">
+                        <CiViewList className="car-detail-icon" />
+                        <div>
+                            <h3>Описание автомобиля</h3>
+                            <p>{car.description || 'Не указано'}</p>
+                        </div>
+                    </div>
+                    {car.images.length > 0 && (
+                        <div className="car-detail-gallery">
+                            <h3>Галерея автомобиля</h3>
+                            <div className="car-detail-gallery-grid">
+                                {car.images.map((image) => (
+                                    <img key={image.id} src={image.image} alt={`${car.brand} ${car.model}`} />
+                                ))}
+                            </div>
+                        </div>
+                    )}                     
                 </div>
             )}
         </div>

@@ -2936,3 +2936,198 @@ footer a:hover{
 .car-status-select:focus {
     box-shadow: 0 0 0 0.2rem var(--glow);
 }
+
+/* ДЕТАЛЬНАЯ СТРАНИЦА АВТОМОБИЛЯ */
+
+.car-detail-view {
+    width: 100%;
+    padding: 2rem;
+}
+
+.car-detail-hero {
+    position: relative;
+    width: 100%;
+    height: 25rem;
+    overflow: hidden;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--glass);
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.car-detail-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.car-detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 2.5rem;
+    background: linear-gradient(
+        90deg,
+        var(--bg-page) 0%,
+        var(--glass) 25%,
+        transparent 65%
+    );
+}
+
+.car-detail-hero-overlay h2 {
+    max-width: 50%;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.car-detail-hero-overlay button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #853fe8, #a45cf5);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0.3rem 1rem rgba(133, 63, 232, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.car-detail-hero-overlay button:hover {
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.5rem 1.3rem rgba(133, 63, 232, 0.35);
+}
+
+.car-detail-characteristics {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: auto;
+}
+
+.car-detail-characteristics > div {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.car-detail-characteristics .car-detail-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.car-detail-characteristics span {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.car-detail-characteristics p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.car-detail-characteristics > div + div {
+    padding-left: 2rem;
+    border-left: 0.1rem solid rgba(255, 255, 255, 0.4);
+}
+
+.car-detail-hero-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.car-detail-description {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.5rem 2rem;
+    margin-top: 1rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.2rem;
+    background: var(--glass);
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    box-shadow: 0 0 1rem color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.car-detail-description .car-detail-icon {
+    flex-shrink: 0;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    
+}
+
+.car-detail-description span {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.car-detail-description p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.car-detail-gallery {
+    width: 100%;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 1.2rem;
+    background: var(--glass);
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    box-shadow:
+        inset 0 0 2rem var(--shadow),
+        0 0 1rem color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.car-detail-gallery h3 {
+    margin: 0 0 1rem;
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.car-detail-gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap: 2rem;
+}
+
+.car-detail-gallery-grid img {
+    height: 30rem;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    object-fit: contain;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.8rem;
+}
