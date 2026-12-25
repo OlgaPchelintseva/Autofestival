@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/client";
-import CarForm from "../components/CarForm";
-import CarImages from "../components/CarImages";
+import api from "../../api/client";
+import CarForm from "../../components/CarForm";
+import CarImages from "../../components/CarImages";
 
-export default function Cars(){
-    const [error, setError] = useState('');    
+export default function Cars() {
+    const [error, setError] = useState('');
     const [listCars, setListCars] = useState([]);
     const [isCreating, setIsCreating] = useState(false);
     const [images, setImages] = useState([]);
 
     useEffect(() => {
         api.get('/api/cars/')
-        .then((res) => setListCars(res.data))
-        .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить список автомобилей')})
+            .then((res) => setListCars(res.data))
+            .catch((err) => { setError(err.response?.data?.detail || 'Не удалось загрузить список автомобилей') })
     }, [])
 
     const handleCreateCar = async (data) => {
@@ -31,7 +31,7 @@ export default function Cars(){
             setImages([]);
             setIsCreating(false);
             setError('');
-        } catch (err){
+        } catch (err) {
             const data = err.response?.data;
             if (data) {
                 const messages = Object.values(data).flat().join('; ');
@@ -41,7 +41,7 @@ export default function Cars(){
             }
         }
     };
-    
+
     function handleCancel() {
         setIsCreating(false);
         setImages([]);
@@ -75,7 +75,7 @@ export default function Cars(){
                 ) : (<p className="cars-empty">Автомобилей нет</p>)}
             </div>
 
-            
+
             {isCreating && (
                 <div className="car-modal-overlay" onClick={handleCancel}>
                     <div className="car-modal-content" onClick={(e) => e.stopPropagation()}>
@@ -84,7 +84,7 @@ export default function Cars(){
                         </div>
                         <div className="car-modal-body">
                             <CarForm onSubmit={handleCreateCar} error={error} setError={setError} />
-                            <CarImages onSelectedImagesChange={setImages} error={error} setError={setError}/>
+                            <CarImages onSelectedImagesChange={setImages} error={error} setError={setError} />
                         </div>
                         <div className="car-modal-actions">
                             <button type="submit" form="car-edit-form" className="profile-save-button">Сохранить</button>

@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import api from "../api/client";
-import formatDate from "../utils/formatDate";
+import api from "../../api/client";
+import formatDate from "../../utils/formatDate";
 import { Link } from "react-router-dom";
-import CreatePublicationModal from "../components/CreatePublicationModal";
+import CreatePublicationModal from "../../components/CreatePublicationModal";
 
-export default function Notifications(){
+export default function Notifications() {
     const [publications, setPublications] = useState([]);
     const [error, setError] = useState('');
     const [searchFestivalName, setSearchFestivalName] = useState('');
@@ -16,8 +16,8 @@ export default function Notifications(){
 
     const fetchPublications = () => {
         api.get('/api/notifications/history/')
-        .then((res) => {setPublications(res.data.results || res.data); setIsLoading(false);})
-        .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить список рассылок'); setIsLoading(false);});
+            .then((res) => { setPublications(res.data.results || res.data); setIsLoading(false); })
+            .catch((err) => { setError(err.response?.data?.detail || 'Не удалось загрузить список рассылок'); setIsLoading(false); });
     }
 
     useEffect(() => {
@@ -83,7 +83,7 @@ export default function Notifications(){
             </div>
             <div className="notification-content">
                 <div className="notifications-filters">
-                    <input type="text" placeholder="Поиск по названию мероприятия" value={searchFestivalName} onChange={(e) => setSearchFestivalName(e.target.value)}/>
+                    <input type="text" placeholder="Поиск по названию мероприятия" value={searchFestivalName} onChange={(e) => setSearchFestivalName(e.target.value)} />
                     <select value={selectedFestival} onChange={(e) => setSelectedFestival(e.target.value)}>
                         <option value="">Все мероприятия</option>
                         {festivals.map(([id, name]) => (
@@ -154,7 +154,7 @@ export default function Notifications(){
                     </table>
                 </div>
             </div>
-            
+
             {error && <div className="message-error">{error}</div>}
 
             {isCreateModalOpen && <CreatePublicationModal onClose={() => setIsCreateModalOpen(false)} />}

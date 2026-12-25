@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import api from "../api/client";
-import formatDate from "../utils/formatDate";
+import api from "../../api/client";
+import formatDate from "../../utils/formatDate";
 import { Link } from "react-router-dom";
 
 export default function ApplicationsOrganizer(){

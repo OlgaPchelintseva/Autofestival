@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
-import api from '../api/client';
-import NotificationTemplateModal from "../components/NotificationTemplateModal";
+import api from '../../api/client';
+import NotificationTemplateModal from "../../components/NotificationTemplateModal";
 import { MdEdit } from "react-icons/md";
 import { TiDeleteOutline } from "react-icons/ti";
 
@@ -11,10 +11,10 @@ export default function NotificationTemplates() {
     const [selectedTemplate, setSelectedTemplate] = useState(null);
 
     const fetchTemplates = useCallback(async () => {
-        try{
+        try {
             const res = await api.get('/api/notifications/template/');
-                setTemplates(res.data.results || res.data)
-                setError('');
+            setTemplates(res.data.results || res.data)
+            setError('');
         } catch (err) {
             setError(err.response?.data?.detail || 'Не удалось загрузить шаблоны')
         }
@@ -86,10 +86,10 @@ export default function NotificationTemplates() {
                                 <h4>{temp.name}</h4>
                                 <p>{temp.text}</p>
                                 <div className="template-card-actions">
-                                    <button  type="button" onClick={() => openTemplateModal(temp)} aria-label="Редактировать шаблон" title="Редактировать шаблон">
+                                    <button type="button" onClick={() => openTemplateModal(temp)} aria-label="Редактировать шаблон" title="Редактировать шаблон">
                                         <MdEdit />
                                     </button>
-                                    <button  type="button" onClick={() => handleDelete(temp.id)} aria-label="Удалить шаблон" title="Удалить шаблон">
+                                    <button type="button" onClick={() => handleDelete(temp.id)} aria-label="Удалить шаблон" title="Удалить шаблон">
                                         <TiDeleteOutline />
                                     </button>
                                 </div>
@@ -104,7 +104,7 @@ export default function NotificationTemplates() {
             </section>
             {error && <div className="message-error">{error}</div>}
 
-            {isTemplateModalOpen && <NotificationTemplateModal onClose={() => setIsTemplateModalOpen(false)} template={selectedTemplate} onSave={fetchTemplates}/>}
+            {isTemplateModalOpen && <NotificationTemplateModal onClose={() => setIsTemplateModalOpen(false)} template={selectedTemplate} onSave={fetchTemplates} />}
         </div>
     );
 }

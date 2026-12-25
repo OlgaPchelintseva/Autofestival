@@ -225,7 +225,7 @@ footer{
     background: var(--glass);
     backdrop-filter: blur(0.3rem);
     -webkit-backdrop-filter: blur(0.3rem);
-    box-shadow: 0 0 0.5rem 2rem rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.08);
 }
 
 .footer-brand{

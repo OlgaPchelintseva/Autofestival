@@ -1,12 +1,12 @@
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import api from "../api/client";
-import formatDate from "../utils/formatDate";
+import api from "../../api/client";
+import formatDate from "../../utils/formatDate";
 import { MdCalendarMonth } from "react-icons/md";
 import { MdOutlineLocationOn } from "react-icons/md";
 import { BiRuble } from "react-icons/bi";
 
-export default function FestivalDetail(){
+export default function FestivalDetail() {
     const [festival, setFestival] = useState(null);
     const [error, setError] = useState('');
     const { id } = useParams();
@@ -14,13 +14,13 @@ export default function FestivalDetail(){
     useEffect(() => {
         if (!id) return;
         api.get(`/api/festivals/${id}/update/`)
-        .then((res) => setFestival(res.data))
-        .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить фестиваль')})
+            .then((res) => setFestival(res.data))
+            .catch((err) => { setError(err.response?.data?.detail || 'Не удалось загрузить фестиваль') })
     }, [id]);
 
-    const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Novosibirsk'});
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Novosibirsk' });
 
-    return(
+    return (
         <div className="page-container">
             {error ? <div className="message-error">{error}</div> : festival && (
                 <>

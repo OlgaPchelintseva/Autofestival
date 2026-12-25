@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/client";
-import formatDate from "../utils/formatDate";
+import api from "../../api/client";
+import formatDate from "../../utils/formatDate";
 
-export default function FestivalHistory(){
+export default function FestivalHistory() {
     const [listFestivals, setListFestivals] = useState([]);
     const [error, setError] = useState(null);
     const [searchName, setSearchName] = useState('');
@@ -13,12 +13,12 @@ export default function FestivalHistory(){
 
     useEffect(() => {
         api.get('/api/festivals/history/')
-        .then((res) => setListFestivals(res.data))
-        .catch((err) => {if (err.response?.status !== 404){setError(err.response?.data?.detail || 'Не удалось загрузить список фестивалей')}});
+            .then((res) => setListFestivals(res.data))
+            .catch((err) => { if (err.response?.status !== 404) { setError(err.response?.data?.detail || 'Не удалось загрузить список фестивалей') } });
     }, [])
 
     const locations = [...new Set(listFestivals.map(fest => fest.location).filter(Boolean))];
-    
+
     const filteredFestivals = listFestivals.filter((fest) => {
         const matchesName = fest.name.toLowerCase().includes(searchName.toLowerCase());
         const matchesLocation = !selectedLocation || fest.location === selectedLocation;

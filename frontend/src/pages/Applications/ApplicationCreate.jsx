@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import api from "../api/client"
+import api from "../../api/client"
 import { FaTelegram } from "react-icons/fa";
 import { TbMailCheck } from "react-icons/tb";
 
@@ -80,6 +80,12 @@ export default function ApplicationCreate(){
 
     };
 
+    function handleCancel() {
+        setShowTelegramModal(false);
+        setTelegramLink('');
+        setError('');
+    };
+
     return (
         <div className="application-page">
             {festival && !showTelegramModal && (
@@ -147,13 +153,13 @@ export default function ApplicationCreate(){
             )}
 
             {showTelegramModal && (
-                <div className="application-modal-overlay">
-                    <div className="application-modal">
+                <div className="application-modal-overlay" onClick={handleCancel}>
+                    <div className="application-modal" onClick={(e) => e.stopPropagation()}>
                         <FaTelegram className="application-modal-icon" />
                         <p>Для получения уведомлений о результате рассмотрения заявки подключите Telegram</p>
                         <a href={telegramLink} target="_blank" rel="noopener noreferrer" className="application-telegram-link">Перейдите в Telegram</a>
                         <span className="application-modal-divider">или</span>
-                        <button type="button" onClick={() => navigate('/my-profile')} className="application-email-button" >Получить ответ на почту</button>
+                        <button type="button" onClick={() => navigate('/')} className="application-email-button" >Получить ответ на почту</button>
                     </div>
                 </div>
             )}

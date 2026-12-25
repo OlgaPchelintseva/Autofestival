@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import api, { MEDIA_URL } from "../api/client";
-import formatDate from "../utils/formatDate";
+import api, { MEDIA_URL } from "../../api/client";
+import formatDate from "../../utils/formatDate";
 
 
 export default function ApplicationDetail(){

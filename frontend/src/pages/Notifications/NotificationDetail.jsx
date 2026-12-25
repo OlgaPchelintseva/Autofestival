@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import api from "../api/client";
-import formatDate from "../utils/formatDate";
+import api from "../../api/client";
+import formatDate from "../../utils/formatDate";
 import { MdCalendarMonth, MdOutlineNotifications, MdOutlineEmail, MdCheckCircle, MdErrorOutline, MdOutlineSchedule, MdAutorenew } from "react-icons/md";
 import { FaTelegramPlane } from "react-icons/fa";
 import { RiUser3Line } from "react-icons/ri";
 
-export default function NotificationDetail(){
+export default function NotificationDetail() {
     const { id } = useParams();
     const [deliveries, setDeliveries] = useState([]);
     const [error, setError] = useState('');
@@ -14,17 +14,17 @@ export default function NotificationDetail(){
 
     const fetchDeliveries = () => {
         api.get(`/api/notifications/history/${id}/deliveries/`)
-        .then((res) => setDeliveries(res.data))
-        .catch((err) => {setError(err.response?.data?.detail || 'Не удалось загрузить рассылку')});
+            .then((res) => setDeliveries(res.data))
+            .catch((err) => { setError(err.response?.data?.detail || 'Не удалось загрузить рассылку') });
     }
     const fetchPublication = () => {
         api.get('/api/notifications/history/')
-        .then((res) => {
-            const publications = res.data.results || res.data;
-            const currentPublication = publications.find((pub) => String(pub.id) === String(id));
-            setPublication(currentPublication || null);
-        })
-        .catch((err) => setError(err.response?.data?.detail || 'Не удалось загрузить данные рассылки'));
+            .then((res) => {
+                const publications = res.data.results || res.data;
+                const currentPublication = publications.find((pub) => String(pub.id) === String(id));
+                setPublication(currentPublication || null);
+            })
+            .catch((err) => setError(err.response?.data?.detail || 'Не удалось загрузить данные рассылки'));
     };
 
     useEffect(() => {
@@ -33,7 +33,7 @@ export default function NotificationDetail(){
         fetchPublication();
     }, [id]);
 
-     useEffect(() => {
+    useEffect(() => {
         if (publication?.status !== 'processing') return;
         const interval = setInterval(() => {
             fetchDeliveries();
@@ -41,7 +41,7 @@ export default function NotificationDetail(){
         }, 5000);
 
         return () => clearInterval(interval);
-     }, [publication?.status, id])
+    }, [publication?.status, id])
 
     const handleStart = async () => {
         setError('');
@@ -120,7 +120,7 @@ export default function NotificationDetail(){
                 return 'Черновик';
             default:
                 return 'Неизвестный статус';
-            }
+        }
     };
 
     return (
@@ -140,7 +140,7 @@ export default function NotificationDetail(){
                                     </div>
                                 </div>
                                 <div className="notification-meta-item">
-                                    <RiUser3Line className="notification-meta-icon"/>
+                                    <RiUser3Line className="notification-meta-icon" />
                                     <div>
                                         <strong>{publication?.user_name || '—'}</strong>
                                         <span>Организатор</span>

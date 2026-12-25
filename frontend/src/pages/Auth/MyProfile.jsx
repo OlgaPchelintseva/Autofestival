@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
-export default function MyProfile(){
+export default function MyProfile() {
     const { user, updateUser } = useAuth();
     const [isEditing, setIsEditing] = useState(false);
     const [error, setError] = useState('');
@@ -16,17 +16,17 @@ export default function MyProfile(){
     useEffect(() => {
         if (user) {
             setFormData({
-                    first_name: user.first_name,
-                    last_name: user.last_name,
-                    email: user.email,
-                    phone: user.phone,
-                    city: user.city,
+                first_name: user.first_name,
+                last_name: user.last_name,
+                email: user.email,
+                phone: user.phone,
+                city: user.city,
             });
         }
     }, [user])
 
-    async function handleUpdateUser(){
-        try{
+    async function handleUpdateUser() {
+        try {
             setError('');
             await updateUser(formData);
             setIsEditing(false);
@@ -35,14 +35,14 @@ export default function MyProfile(){
         }
     }
 
-    function handleCancelUser(){
+    function handleCancelUser() {
         setError('');
         setFormData({
-                first_name: user.first_name,
-                last_name: user.last_name,
-                email: user.email,
-                phone: user.phone,
-                city: user.city,
+            first_name: user.first_name,
+            last_name: user.last_name,
+            email: user.email,
+            phone: user.phone,
+            city: user.city,
         });
         setIsEditing(false);
     }
@@ -56,23 +56,23 @@ export default function MyProfile(){
                         <div className="profile-edit-grid">
                             <label>
                                 Имя
-                                <input type="text" value={formData.first_name} onChange={(e) => setFormData({...formData, first_name: e.target.value})} required />
+                                <input type="text" value={formData.first_name} onChange={(e) => setFormData({ ...formData, first_name: e.target.value })} required />
                             </label>
                             <label>
                                 Фамилия
-                                <input type="text" value={formData.last_name} onChange={(e) => setFormData({...formData, last_name: e.target.value})} required />
+                                <input type="text" value={formData.last_name} onChange={(e) => setFormData({ ...formData, last_name: e.target.value })} required />
                             </label>
                             <label>
                                 Email
-                                <input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} required />
+                                <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
                             </label>
                             <label>
                                 Номер телефона
-                                <input type="tel" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} required />
+                                <input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required />
                             </label>
                             <label>
                                 Город
-                                <input type="text" value={formData.city || ''} onChange={(e) => setFormData({...formData, city: e.target.value})} />
+                                <input type="text" value={formData.city || ''} onChange={(e) => setFormData({ ...formData, city: e.target.value })} />
                             </label>
                         </div>
                         <div className="profile-edit-details">
@@ -118,7 +118,7 @@ export default function MyProfile(){
                             <p>{user.city || 'Не указан'}</p>
                         </div>
                     </div>
-                    <button className="profile-edit-button" onClick={() => {setError(''), setIsEditing(true)}}>Редактировать профиль</button>
+                    <button className="profile-edit-button" onClick={() => { setError(''), setIsEditing(true) }}>Редактировать профиль</button>
                 </div>
             ))}
 
