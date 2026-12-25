@@ -40,6 +40,13 @@ TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
 if not TELEGRAM_BOT_TOKEN:
     raise ValueError('TELEGRAM_BOT_TOKEN не найден')
 
+TELEGRAM_PROXY_URL = os.getenv('TELEGRAM_PROXY_URL')
+
+PROXY = {
+    'http': TELEGRAM_PROXY_URL,
+    'https': TELEGRAM_PROXY_URL,
+} if TELEGRAM_PROXY_URL else {}
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 

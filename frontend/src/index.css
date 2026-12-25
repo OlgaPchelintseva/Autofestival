@@ -13,6 +13,9 @@
     --page-background: url('/images/fon-sun.png');
     --shadow:rgb(255, 255, 255);
     --line: rgba(155, 67, 255, 0.253);
+    --error-color: #c9363e;
+    --error-bg: rgba(229, 72, 77, 0.08);
+    --error-border: rgba(201, 54, 62, 0.25);
 }
 
 [data-theme="dark"] {
@@ -28,6 +31,9 @@
     --page-background: url('/images/fon-moon.png');
     --shadow:rgba(0, 0, 0, 0.286);
     --line: rgba(255, 255, 255, 0.18);
+    --error-color: #ff7379;
+    --error-bg: rgba(229, 72, 77, 0.12);
+    --error-border: rgba(255, 115, 121, 0.3);
 }
 
 * {
@@ -2857,15 +2863,17 @@ footer a:hover{
 }
 
 .application-car-header {
-    display: flex;
+    /* display: flex; */
     justify-content: flex-start;
     align-items: flex-start;
     gap: 3rem;
+    width: 100%;
 }
 
 .application-car-info {
     margin-bottom: 1.5rem;
     flex: 0 0 auto;
+    max-width: 100%;
 }
 
 .application-car-info p {
@@ -2873,6 +2881,8 @@ footer a:hover{
     color: var(--text-primary);
     font-size: 1.05rem;
     line-height: 1.4;
+    max-width: 80%;
+    overflow-wrap: break-word;
 }
 
 .application-car-info p:first-child {
@@ -3095,7 +3105,7 @@ footer a:hover{
     color: var(--text-primary);
     font-size: 1rem;
     line-height: 1.6;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 
 .car-detail-gallery {
@@ -4205,4 +4215,20 @@ footer a:hover{
 .notification-action-button:hover {
     transform: translateY(-0.15rem);
     box-shadow: 0 0.6rem 1.5rem var(--glow);
+}
+
+.message-error {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+
+  color: var(--error-color);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 0.75rem;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
 }
