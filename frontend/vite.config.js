@@ -8,8 +8,12 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
+        target: process.env.DOCKER ? 'http://backend:8000' : 'http://localhost:8000',
+        changeOrigin: false,
+      },
+      '/media': {
+        target: process.env.DOCKER ? 'http://backend:8000' : 'http://localhost:8000',
+        changeOrigin: false,
       },
     },
   },

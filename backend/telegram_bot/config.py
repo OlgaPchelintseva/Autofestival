@@ -2,11 +2,12 @@ from os import getenv
 from dotenv import load_dotenv
 from pathlib import Path
 from aiogram.client.session.aiohttp import AiohttpSession
-from config.settings import PROXY
 
 from aiogram import Bot
 
-load_dotenv(Path(__file__).resolve().parent.parent / '.env')
+load_dotenv(Path(__file__).resolve().parent.parent.parent / '.env')
+
+TELEGRAM_PROXY_URL = getenv('TELEGRAM_PROXY_URL')
 
 DJANGO_API_URL = getenv('DJANGO_API_URL')
 if not DJANGO_API_URL:
@@ -18,5 +19,5 @@ BOT_TOKEN = getenv('TELEGRAM_BOT_TOKEN')
 if not BOT_TOKEN:
     raise ValueError('TELEGRAM_BOT_TOKEN не найден')
 
-session = AiohttpSession(proxy=PROXY['https'])
+session = AiohttpSession(proxy=TELEGRAM_PROXY_URL)
 bot = Bot(token=BOT_TOKEN, session=session)
