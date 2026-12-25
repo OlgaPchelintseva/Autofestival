@@ -102,10 +102,11 @@ class ApplicationUserInfoSerializer(serializers.ModelSerializer):
 class ApplicationOrganizerSerializer(serializers.ModelSerializer):
     cars_info = ApplicationCarOrganizerSerializer(source='cars', many=True, read_only=True)
     user = ApplicationUserInfoSerializer(read_only=True)
+    festival_name = serializers.CharField(source='festival.name', read_only=True)
 
     class Meta:
         model = Application
-        fields = ('id', 'user', 'festival', 'notify_channel', 'created_at', 'updated_at', 'payment_id', 'payment_status', 'paid_at', 'cars_info')
+        fields = ('id', 'user', 'festival', 'festival_name', 'notify_channel', 'created_at', 'updated_at', 'payment_id', 'payment_status', 'paid_at', 'cars_info')
         read_only_fields = fields
 
 class ApplicationCarWriteSerializer(serializers.ModelSerializer):

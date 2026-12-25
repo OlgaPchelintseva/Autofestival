@@ -3,20 +3,22 @@ import { AuthProvider } from "./context/AuthContext";
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import OrganizerRoute from "./components/OrganizerRoute";
-import Login from './pages/Auth';
-import MyProfile from "./pages/MyProfile";
-import Cars from "./pages/Cars";
+import Login from './pages/Auth/Login';
+import MyProfile from "./pages/Auth/MyProfile";
+import Cars from "./pages/Cars/Cars";
 import Home from "./pages/Home";
 import ManagerRoom from "./pages/ManagerRoom";
-import FestivalHistory from "./pages/FestivalHistory";
-import FestivalForm from "./pages/FestivalForm";
-import FestivalDetail from "./pages/FestivalDetail";
-import Applications from "./pages/ApplicationsOrganizer";
-import ApplicationDetail from "./pages/ApplicationDetailOrganizer";
-import CarDetail from "./pages/CarDetail";
-import ApplicationCreate from "./pages/ApplicationCreate";
-import Notifications from "./pages/Notifications";
-import NotificationDetail from "./pages/NotificationDetail";
+import FestivalHistory from "./pages/Festivals/FestivalHistory";
+import FestivalForm from "./pages/Festivals/FestivalForm";
+import FestivalDetail from "./pages/Festivals/FestivalDetail";
+import ApplicationsOrganizer from "./pages/Applications/ApplicationsOrganizer";
+import ApplicationDetail from "./pages/Applications/ApplicationDetailOrganizer";
+import CarDetail from "./pages/Cars/CarDetail";
+import ApplicationCreate from "./pages/Applications/ApplicationCreate";
+import Notifications from "./pages/Notifications/Notifications";
+import NotificationDetail from "./pages/Notifications/NotificationDetail";
+import Register from "./pages/Auth/Register";
+import NotificationTemplates from "./pages/Notifications/NotificationTemplates";
 
 export default function App() {
   return (
@@ -27,6 +29,7 @@ export default function App() {
 
           <Route element={<Layout />}>
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
             <Route index element={<Home />} />
 
             <Route element={<ProtectedRoute />}>
@@ -42,9 +45,10 @@ export default function App() {
               <Route path="/festivals/create" element={<FestivalForm />} />
               <Route path="/festivals/edit/:id" element={<FestivalForm />} />
               <Route path="/festivals/:id" element={<FestivalDetail />} />
-              <Route path="/applications" element={<Applications />} />
+              <Route path="/applications" element={<ApplicationsOrganizer />} />
               <Route path="/applications/:id" element={<ApplicationDetail />} />
               <Route path="/notifications" element={<Notifications />} />
+              <Route path="/notifications/templates" element={<NotificationTemplates />} />
               <Route path="/notifications/:id/detail" element={<NotificationDetail />} />
             </Route>
           </Route>

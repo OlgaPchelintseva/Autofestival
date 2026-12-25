@@ -9,7 +9,7 @@ class NotificationTemplate(models.Model):
         INFO = 'info', 'Информационное уведомление'
 
     name = models.CharField(max_length=25, verbose_name='Название шаблона')
-    subject_line = models.CharField(max_length=40, null=True, blank=True, verbose_name='Тема письма')
+    subject_line = models.CharField(max_length=255, null=True, blank=True, verbose_name='Тема письма')
     text = models.TextField(verbose_name='Текст')
     image = models.ImageField(null=True, blank=True, verbose_name='Изображение')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
